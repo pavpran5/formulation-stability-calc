@@ -15,8 +15,6 @@ def griffin_method(hydrophilic_mass , tot_molecular_mass):
 def davies_method(hydrophilic_num , lipophilic_num):
     HLB = 7 + sum(hydrophilic_num) - sum(lipophilic_num)
     return HLB
-
-print(davies_method([50] , [20]))
     
 
 
