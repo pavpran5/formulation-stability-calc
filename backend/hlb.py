@@ -11,12 +11,10 @@ def griffin_method(hydrophilic_mass , tot_molecular_mass):
 
 # Davies Method
 # HLB = 7 + Σ(hydrophilic group numbers) − Σ(lipophilic group numbers)
-# group numbers refer to func group
+# group numbers refer to quantity of func groups
 def davies_method(hydrophilic_num , lipophilic_num):
     HLB = 7 + sum(hydrophilic_num) - sum(lipophilic_num)
     return HLB
-
-print(davies_method([50] , [20]))
     
 
 
