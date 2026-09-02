@@ -1,0 +1,1262 @@
+{
+  "apricot kernel oil peg-6 esters": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrafil M 1944 CS; Oleoyl Polyoxyl-6 Glycerides"
+  },
+  "arachidyl glucoside": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "beheneth-5": {
+    "hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol BB-5"
+  },
+  "beheneth-10": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol BB-10; BASF Eumulgin BA 10"
+  },
+  "beheneth-20": {
+    "hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol BB-20"
+  },
+  "beheneth-25": {
+    "hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin BA 25"
+  },
+  "beheneth-30": {
+    "hlb": 18.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol BB-30"
+  },
+  "butylene glycol": {
+    "hlb": 8.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "c9-11 pareth-3": {
+    "hlb": 12.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol NL3"
+  },
+  "c14-22 alcohol (and) c12-20 alkyl glucoside": {
+    "hlb": 10.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Montanov L"
+  },
+  "calcium stearoyl lactylate": {
+    "hlb": 5.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "caprylyl/capryl glucoside | aurorium sucranov 810up": {
+    "hlb": 13.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Aurorium Sucranov 810UP"
+  },
+  "caprylyl/capryl glucoside | ics apg 810": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "ICS APG 810"
+  },
+  "caprylyl/decyl glucoside": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Glucopon 215 UP"
+  },
+  "ceteareth-6": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol T6; Alcohols, C16-18, + 6 EO; Kao Findet 1618A/18"
+  },
+  "ceteareth-6 (and) stearyl alcohol": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Emulgade A 6"
+  },
+  "ceteareth-10": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol T10"
+  },
+  "ceteareth-12": {
+    "hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin B 1; PCC ROKAnol T12"
+  },
+  "ceteareth-15": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ceteareth-20": {
+    "hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin B 2; BASF Eumulgin CC 20 YR; PCC ROKAnol T20; Alcohols, C16-18, + 20 EO"
+  },
+  "ceteareth-23": {
+    "hlb": 15.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Kao Findet 1618A/35-P"
+  },
+  "ceteareth-25": {
+    "hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin B 25; PCC ROKAnol T25; Alcohols, C16-18, + 25 EO; Evonik TEGINACID C"
+  },
+  "ceteareth-30": {
+    "hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin B 3"
+  },
+  "ceteareth-33": {
+    "hlb": 16.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Simulsol CS Ecailles"
+  },
+  "ceteareth-80": {
+    "hlb": 18.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ceteareth-100": {
+    "hlb": 18.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cetearyl alcohol (and) ceteareth-20": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Emulgade 1000 NI"
+  },
+  "cetearyl alcohol (and) ceteareth-30": {
+    "hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette Wax AO"
+  },
+  "cetearyl alcohol (and) cetearyl glucoside": {
+    "hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Montanov 68 MB"
+  },
+  "cetearyl alcohol (and) peg-40 castor oil (and) sodium cetearyl sulfate": {
+    "hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Emulgade F"
+  },
+  "cetearyl alcohol (and) polysorbate 60 | basf lanette wax es": {
+    "hlb": 12.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette Wax ES"
+  },
+  "cetearyl alcohol (and) polysorbate 60 | emulsifying wax nf": {
+    "hlb": 14.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Emulsifying Wax NF"
+  },
+  "cetearyl alcohol (and) sodium cetearyl sulfate": {
+    "hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette N"
+  },
+  "cetearyl alcohol (and) sodium lauryl sulfate": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette W"
+  },
+  "cetearyl alcohol (and) sodium lauryl sulfate (and) sodium cetearyl sulfate": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette SX"
+  },
+  "cetearyl glucoside": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cetearyl glucoside (and) cetearyl alcohol": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Emulgade PL 68/50"
+  },
+  "cetearyl olivate (and) sorbitan olivate": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar Olivem 1000"
+  },
+  "cetearyl wheat straw glycosides (and) cetearyl alcohol": {
+    "hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Wheatoleo Appyclean 6669"
+  },
+  "ceteth-2": {
+    "hlb": 5.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ceteth-10": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ceteth-20": {
+    "hlb": 15.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Simulsol 58"
+  },
+  "cetrimonium chloride": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cetyl palmitate (and) sorbitan palmitate (and) sorbitan olivate": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar Oliwax LC"
+  },
+  "cetyl peg/ppg-10/1 dimethicone": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Grant Industries Gransurf 90; Evonik ABIL EM 90; Evonik ABIL EM 180"
+  },
+  "cocamide dea": {
+    "hlb": 12.56,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cocamide mea": {
+    "hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "coco glucoside": {
+    "hlb": 12.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "ICS APG 814"
+  },
+  "corn oil peg-6 esters": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrafil M 2125 CS; Linoleoyl Polyoxyl-6 Glycerides"
+  },
+  "d-alpha-tocopheryl polyethylene glycol 1000 succinate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Antares Vitamin E TPGS"
+  },
+  "decaglyceryl tetraoleate": {
+    "hlb": 6.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Mazol PGO 104"
+  },
+  "deceth-3": {
+    "hlb": 8.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol D3W; Alcohol C10, + 3 EO"
+  },
+  "decyl glucoside": {
+    "hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Plantacare 2000 UP"
+  },
+  "diacetyl tartaric acid esters of mono- and diglycerides": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "DATEM"
+  },
+  "diethylene glycol monoethyl ether": {
+    "hlb": 4.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "DEGME"
+  },
+  "diethylene glycol monooleate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Vicchem Esterol 232"
+  },
+  "diglyceryl dioleate": {
+    "hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "diglyceryl monooleate": {
+    "hlb": 6.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "diisostearoyl polyglyceryl-3 dimer dilinoleate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik Isolan PDI"
+  },
+  "dimethyl isosorbide": {
+    "hlb": 8.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "distearyldimonium chloride": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik Varisoft TA 100"
+  },
+  "ethoxylated monodiglycerides | basf mazol 80 mgk": {
+    "hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Mazol 80 MGK"
+  },
+  "ethoxylated monodiglycerides | basf mazol 80 mgk (variant)": {
+    "hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Mazol 80 MGK (variant)"
+  },
+  "ethylene glycol": {
+    "hlb": 9.85,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ethylhexyl stearate": {
+    "hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Ethox C'Ester EHS"
+  },
+  "glycerol mono and distearate (and) polyoxyethylene stearate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 165"
+  },
+  "glyceryl behenate": {
+    "hlb": 2.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Compritol 888; Phoenix Chemical Pelemol GMB; Glycerol Dibehenate"
+  },
+  "glyceryl caprylate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "glyceryl caprylate/caprate": {
+    "hlb": 4.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stepan Stepan-Mild GCC"
+  },
+  "glyceryl laurate": {
+    "hlb": 5.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Monomuls 90-L 12"
+  },
+  "glyceryl monooleate": {
+    "hlb": 3.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Mazol 300 K; BASF Mazol GMOK"
+  },
+  "glyceryl myristate": {
+    "hlb": 3.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "glyceryl oleate": {
+    "hlb": 3.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Monomuls 90-O18; Evonik Tegin O V"
+  },
+  "glyceryl oleate citrate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik dermofeel Easymuls Plus"
+  },
+  "glyceryl stearate": {
+    "hlb": 3.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cutina GMS V; BASF Mazol GMSK; Glyceryl Monostearate; IOI Oleo Imwitor 491; Nikkol MGS-AV; Nikkol MGS-F40V; Nikkol MGS-F50V"
+  },
+  "glyceryl stearate (and) cetearyl alcohol (and) sodium stearoyl lactylate": {
+    "hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Plantasens Emulsifier HP 30"
+  },
+  "glyceryl stearate (and) peg-100 stearate | basf emulgade 165 cn; evonik tego care 165": {
+    "hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Emulgade 165 CN; Evonik TEGO Care 165"
+  },
+  "glyceryl stearate (and) peg-100 stearate | croda arlacel 170; seppic simulsol 165": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 170; Seppic Simulsol 165"
+  },
+  "glyceryl stearate citrate": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik AXOL C 62 MB; Evonik dermofeel GSC SG; IOI Oleo Imwitor 372 P"
+  },
+  "glyceryl stearate se": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cutina GMS-SE; Croda Cithrol GMS-SE; HallStar GMS SE"
+  },
+  "glyceryl stearate se (and) sucrose stearate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care SE 121 MB"
+  },
+  "glycol distearate": {
+    "hlb": 5.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "glycol stearate": {
+    "hlb": 2.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "glycolipids | holiferm holisurf hf": {
+    "hlb": 17.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Holiferm HoliSurf HF"
+  },
+  "glycolipids | holiferm holisurf lf": {
+    "hlb": 11.05,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Holiferm HoliSurf LF"
+  },
+  "hexaglyceryl monolaurate": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hexaglyceryl monooleate": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hexyl glucoside": {
+    "hlb": 18.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "ICS APG 6"
+  },
+  "hexylene glycol": {
+    "hlb": 7.95,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hydrogenated lecithin": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hydrogenated palm / palm kernel oil peg-6 esters": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrafil M 2130 CS; Lauroyl Polyoxyl-6 Glycerides"
+  },
+  "isoceteth-20": {
+    "hlb": 15.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "isodecyl neopentanoate": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol 105 Ester"
+  },
+  "isooctyl glucoside": {
+    "hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "ICS APG 8"
+  },
+  "isosteareth-20": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar RTD IS-20; Polyoxyethylene (20) Isostearyl Ether"
+  },
+  "lauramide dea": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "laureth-1": {
+    "hlb": 3.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol LK1; Alcohols, C12-14, + 1 EO"
+  },
+  "laureth-2": {
+    "hlb": 6.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol LK2; PCC ROKAnol LK2A; PCC ROKAnol L2; Alcohols, C12-14, + 2 EO; Alcohols, C12-16, + 2 EO"
+  },
+  "laureth-3": {
+    "hlb": 7.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol LK3; PCC ROKAnol L3A; Alcohols, C12-14, + 3 EO; Alcohols, C12-16, + 3 EO"
+  },
+  "laureth-4": {
+    "hlb": 9.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol L4; Alcohols, C12-14, + 4 EO"
+  },
+  "laureth-5": {
+    "hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol L5A; Alcohols, C12-16, + 5 EO"
+  },
+  "laureth-7": {
+    "hlb": 12.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol L7; PCC ROKAnol L7A; PCC ROKAnol L7W; Alcohols, C12-14, + 7 EO; Alcohols, C12-16, + 7 EO"
+  },
+  "laureth-9": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "laureth-10": {
+    "hlb": 14.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol L10; PCC ROKAnol L10A; PCC ROKAnol L10/80; Alcohols, C12-14, + 10 EO; Alcohols, C12-16, + 10 EO"
+  },
+  "laureth-23": {
+    "hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol L22; Alcohols, C12-14, + 22 EO"
+  },
+  "lauroyl polyoxyl-32 glycerides": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Gelucire 44/14; Lauroyl Macrogol-32 Glycerides"
+  },
+  "lauryl glucoside | basf glucopon 600 csup": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Glucopon 600 CSUP"
+  },
+  "lauryl glucoside | ics apg 1214": {
+    "hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "ICS APG 1214"
+  },
+  "lecithin": {
+    "hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "linoleamide dea": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "linoleoyl polyoxylglycerides": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrafil M 2125 CS"
+  },
+  "lysolecithin": {
+    "hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "macrogol 6 glycerol caprylocaprate": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "IOI Oleo Softigen 767"
+  },
+  "methyl glucose sesquistearate": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care PS MB; Emulsan II MB"
+  },
+  "methyl laurate": {
+    "hlb": 3.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "methylpropanediol": {
+    "hlb": 8.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "myristyl glucoside": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "nonylphenol ethoxylate | dow tergitol np-9": {
+    "hlb": 12.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "DOW Tergitol NP-9"
+  },
+  "nonylphenol ethoxylate | dow tergitol np-8": {
+    "hlb": 12.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "DOW Tergitol NP-8"
+  },
+  "nonylphenol polyoxyethylene ether": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "octoxynol-40": {
+    "hlb": 19.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Syensqo Igepal CA-40"
+  },
+  "octyldodeceth-20": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Kao Emulgen 2020G"
+  },
+  "octyldodecyl xyloside": {
+    "hlb": 5.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "octylphenol polyoxyethylene ether": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "oleth-2": {
+    "hlb": 4.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "oleth-3": {
+    "hlb": 7.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol O3; Alcohols, C16-18 unsaturated, + 3 EO"
+  },
+  "oleth-5": {
+    "hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin O 5; PCC ROKAnol O5; Alcohols, C16-18 unsaturated, + 5 EO"
+  },
+  "oleth-10": {
+    "hlb": 12.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin O 10; PCC ROKAnol O10; Alcohols, C16-18 unsaturated, + 10 EO"
+  },
+  "oleth-20": {
+    "hlb": 15.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin O 20 S; PCC ROKAnol O20; Alcohols, C16-18 unsaturated, + 20 EO; Seppic Simulsol 98"
+  },
+  "oleth-30": {
+    "hlb": 16.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin O 30 S"
+  },
+  "olive oil peg-7 esters": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "HallStar Olivem 300"
+  },
+  "palmitamidopropyltrimonium chloride": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik Varisoft PATC"
+  },
+  "peg-4 dilaurate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-4 rapeseedamide": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Kao Amidet N"
+  },
+  "peg-5 glyceryl stearate": {
+    "hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol TMGS-5V"
+  },
+  "peg-7 glyceryl cocoate": {
+    "hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cetiol HE; Nikkol TMGCO-7"
+  },
+  "peg-7 olivate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-8 beeswax": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-8 c12-c20 alkyl ester": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Vevy Europe Xalifin-15 N-P"
+  },
+  "peg-8 caprylic/capric glycerides": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrasol ALF; Caprylocaproyl Polyoxyl-8 Glycerides"
+  },
+  "peg-8 dioleate": {
+    "hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-8 laurate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-8 oleate": {
+    "hlb": 11.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-12 dimethicone": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-12 laurate": {
+    "hlb": 14.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar PEG 600 ML"
+  },
+  "peg-20 almond glycerides": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-20 glyceryl stearate": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cutina E 24"
+  },
+  "peg-20 methyl glucose sesquistearate": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-25 hydrogenated castor oil": {
+    "hlb": 10.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-30 dipolyhydroxystearate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Dehymuls LE"
+  },
+  "peg-30 glyceryl cocoate": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-32 hydrogenated palm glycerides": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Gelucire 50/13; Stearoyl Macrogol-32 Glycerides"
+  },
+  "peg-40 hydrogenated castor oil": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Kolliphor RH 40; BASF Cremophor RH 40; Seppic Simulsol 1293"
+  },
+  "peg-40 sorbitan peroleate": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-60 almond glycerides": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-60 glyceryl isostearate": {
+    "hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-75 lanolin": {
+    "hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol LN75/50; PCC ROKAnol LN75K; Croda Solan E"
+  },
+  "peg-75 shea butter glycerides": {
+    "hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "AAK Lipex 102 E75"
+  },
+  "peg-80 sorbitan laurate": {
+    "hlb": 19.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-100 stearate": {
+    "hlb": 18.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "pentylene glycol": {
+    "hlb": 8.42,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyethylene glycol octyl ether": {
+    "hlb": 13.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl oleate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-2 dipolyhydroxystearate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Dehymuls PGPH"
+  },
+  "polyglyceryl-2 oleate": {
+    "hlb": 5.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-2 sesquioleate": {
+    "hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik dermofeel GO sof"
+  },
+  "polyglyceryl-2 stearate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol DGMS"
+  },
+  "polyglyceryl-3 beeswax": {
+    "hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-3 caprate": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGOSOFT PC 31"
+  },
+  "polyglyceryl-3 caprylate": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol Triglyn 1-KF"
+  },
+  "polyglyceryl-3 dicitrate/stearate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care PSC 3 MB"
+  },
+  "polyglyceryl-3 distearate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik Ecohance Care PS3"
+  },
+  "polyglyceryl-3 distearate (and) glyceryl stearate citrate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik dermofeel NC MB"
+  },
+  "polyglyceryl-3 methylglucose distearate": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care 450"
+  },
+  "polyglyceryl-3 oleate": {
+    "hlb": 5.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "HallStar PG3-O; Evonik Isolan GO 33"
+  },
+  "polyglyceryl-3 polyricinoleate": {
+    "hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "IOI Oleo Imwitor 600; AAK Akoline PGPR"
+  },
+  "polyglyceryl-3 rice branate": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Sinerga Prolix RB"
+  },
+  "polyglyceryl-3 stearate": {
+    "hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-4 caprate": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGOSOFT PC 41"
+  },
+  "polyglyceryl-4 isostearate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik Isolan GI 34"
+  },
+  "polyglyceryl-4 laurate": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stephenson Durosoft PG4L-SG"
+  },
+  "polyglyceryl-4 oleate": {
+    "hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stephenson Durosoft PG4-O"
+  },
+  "polyglyceryl-4 olivate/polyricinoleate": {
+    "hlb": 3.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar Olivem 2090"
+  },
+  "polyglyceryl-6 distearate (and) candelilla / jojoba / rice bran polyglyceryl-3 esters": {
+    "hlb": 8.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Emulium Dermolea MB"
+  },
+  "polyglyceryl-6 laurate": {
+    "hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-6 oleate": {
+    "hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-6 polyhydroxystearate (and) polyglyceryl-6 polyricinoleate": {
+    "hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Emulium Illustro"
+  },
+  "polyglyceryl-6 stearate (and) polyglyceryl-6 behenate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care PBS 6 MB"
+  },
+  "polyglyceryl-6 stearate (and) polyglyceryl-6 behenate (and) c18-22 hydroxyalkyl hydroxypropyl guar": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care APD 18 MB"
+  },
+  "polyglyceryl-10 caprylate": {
+    "hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stephenson Durosoft PG10CY-MB"
+  },
+  "polyglyceryl-10 caprylate/caprate": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "HallStar PG10-DCDC"
+  },
+  "polyglyceryl-10 laurate": {
+    "hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stephenson Durosoft PG10L-SG"
+  },
+  "polyglyceryl-10 myristate": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol Decaglyn 1-M"
+  },
+  "polyglyceryl-10 oleate": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Stephenson Durosoft PG10-O"
+  },
+  "polyglyceryl-10 pentahydroxystearate": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol Decaglyn 5-HS"
+  },
+  "polyglyceryl-10 tristearate": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol Decaglyn 3-SV"
+  },
+  "polyoxyl 20 cetostearyl ether": {
+    "hlb": 15.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cetomacrogol 1000"
+  },
+  "polyoxyl castor oil": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Kolliphor EL; BASF Cremophor EL"
+  },
+  "polysorbate 20": {
+    "hlb": 16.67,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Polyoxyethylene Sorbitan Monolaurate; BASF Kolliphor PS 20; BASF Eumulgin SML 20; Alkest TW 20; Croda Tween 20; KLK Kotilen-20; Kao Rheodol TW-L120"
+  },
+  "polysorbate 22": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Eco Tween 22; Polyoxyethylene (8) Sorbitan Monolaurate"
+  },
+  "polysorbate 23": {
+    "hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Eco Tween 23; Polyoxyethylene (12) Sorbitan Monolaurate"
+  },
+  "polysorbate 24": {
+    "hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Eco Tween 24; Polyoxyethylene (16) Sorbitan Monolaurate"
+  },
+  "polysorbate 60": {
+    "hlb": 14.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Polyoxyethylene Sorbitan Monostearate; BASF Kolliphor PS 60; BASF T-MAZ 60 K; Alkest TW 60; Croda Tween 60; KLK Kotilen-60; Seppic Montanox 60; Kao Rheodol TW-S120V"
+  },
+  "polysorbate 65": {
+    "hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF T-MAZ 65 K"
+  },
+  "polysorbate 80": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Polyoxyethylene Sorbitan Monooleate; BASF Kolliphor PS 80; BASF T-MAZ 80 K; Alkest TW 80; Croda Tween 80; KLK Kotilen-80; Seppic Montanox 80; Kao Rheodol TW-O120V"
+  },
+  "polysorbate 85": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Polyoxyethylene Sorbitan Trioleate; Alkest TW 85; Croda Tween 85; Seppic Montanox 85; Kao Rheodol TW-O320V"
+  },
+  "potassium cetyl phosphate": {
+    "hlb": 9.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Amphisol K; WeylChem WeylCare CetylP"
+  },
+  "ppg-26 buteth-26 (and) peg-40 hydrogenated castor oil (and) aqua": {
+    "hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "SLI Resassol VH"
+  },
+  "propylene glycol": {
+    "hlb": 9.38,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "propylene glycol dicaprylate/dicaprate": {
+    "hlb": 1.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Labrafac PG; BASF Myritol PC"
+  },
+  "propylene glycol mono and dicaprylate nf": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Capryol PGMC"
+  },
+  "propylene glycol monocaprylate nf": {
+    "hlb": 5.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Capryol 90"
+  },
+  "propylene glycol monolaurate": {
+    "hlb": 3.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Gattefosse Lauroglycol 90"
+  },
+  "propylene glycol monostearate": {
+    "hlb": 3.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sodium caseinate": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sodium dioctyl sulfosuccinate": {
+    "hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sodium dodecylbenzenesulfonate": {
+    "hlb": 10.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sodium oleate": {
+    "hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sodium stearoyl lactylate": {
+    "hlb": 8.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sorbeth-6 beeswax": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GBW-25"
+  },
+  "sorbeth-6 laurate": {
+    "hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GL-1"
+  },
+  "sorbeth-6 tetraoleate": {
+    "hlb": 8.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GO-4V"
+  },
+  "sorbeth-20 beeswax": {
+    "hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GBW-125"
+  },
+  "sorbeth-30 tetraoleate": {
+    "hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GO-430NV"
+  },
+  "sorbeth-40 tetraoleate": {
+    "hlb": 12.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GO-440V"
+  },
+  "sorbeth-60 tetraoleate": {
+    "hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol GO-460V"
+  },
+  "sorbitan caprylate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "SFC Sunfol SC-08"
+  },
+  "sorbitan isostearate": {
+    "hlb": 4.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 120"
+  },
+  "sorbitan isostearate (and) hydrogenated castor oil (and) cera alba (and) stearic acid": {
+    "hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 986"
+  },
+  "sorbitan isostearate (and) polyglyceryl-3 polyricinoleate": {
+    "hlb": 3.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 1690"
+  },
+  "sorbitan laurate": {
+    "hlb": 8.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 20; E493; Sorbitan Monolaurate; Seppic Montane 20"
+  },
+  "sorbitan laurate (and) polyglyceryl-4 laurate (and) dilauryl citrate": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGO Care LTP MB"
+  },
+  "sorbitan oleate": {
+    "hlb": 4.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 80; E494; Sorbitan Monooleate; Kao Kaopan SP-010; Evonik TEGO SMO V"
+  },
+  "sorbitan oleate (and) hydrogenated castor oil (and) cera alba (and) stearic acid": {
+    "hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 481"
+  },
+  "sorbitan oleate (and) polyglyceryl-3 polyricinoleate": {
+    "hlb": 3.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlacel 1689"
+  },
+  "sorbitan olivate": {
+    "hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar Olivem 900; Sharon Laboratories Emulpharma K9"
+  },
+  "sorbitan palmitate": {
+    "hlb": 6.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 40; E495"
+  },
+  "sorbitan sesquioleate": {
+    "hlb": 3.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 83; Kao Rheodol AO-15V"
+  },
+  "sorbitan stearate": {
+    "hlb": 4.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 60; E491; Sorbitan Monostearate; BASF S-MAZ 60 K; SABO Sabosorb MS MB"
+  },
+  "sorbitan stearate (and) sucrose cocoate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sorbitan trioleate": {
+    "hlb": 1.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 85; E496"
+  },
+  "sorbitan tristearate": {
+    "hlb": 2.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Span 65; E492"
+  },
+  "stearamide mea": {
+    "hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "steareth-2": {
+    "hlb": 4.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin S 2"
+  },
+  "steareth-20": {
+    "hlb": 15.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "steareth-21": {
+    "hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Eumulgin S 21"
+  },
+  "steareth-100": {
+    "hlb": 19.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sucrose cocoate": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGOSOFT LSE 65 K Soft"
+  },
+  "sucrose distearate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Sisterna SP30-C"
+  },
+  "sucrose esters": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Sisterna SP-70C"
+  },
+  "sucrose laurate": {
+    "hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sucrose palmitate": {
+    "hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Sisterna PS750-C"
+  },
+  "sucrose stearate": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodesta F160; Sisterna SP70-C"
+  },
+  "tetraglyceryl monooleate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "tetraglyceryl monostearate": {
+    "hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "trideceth-3": {
+    "hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT3; Alcohol C13, ethoxylated, + 3 EO"
+  },
+  "trideceth-5": {
+    "hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT5; Alcohol C13, ethoxylated, + 5 EO"
+  },
+  "trideceth-6": {
+    "hlb": 11.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Ethox Chemicals Ethoxcare TDA-6; PCC ROKAnol IT6; Alcohol C13, ethoxylated, + 6 EO"
+  },
+  "trideceth-7": {
+    "hlb": 12.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT7; PCC ROKAnol IT7W; Alcohol C13, ethoxylated, + 7 EO"
+  },
+  "trideceth-8": {
+    "hlb": 12.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT8; PCC ROKAnol IT8W; Alcohol C13, ethoxylated, + 8 EO"
+  },
+  "trideceth-9": {
+    "hlb": 13.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT9; Alcohol C13, ethoxylated, + 9 EO"
+  },
+  "trideceth-9 (and) peg-40 hydrogenated castor oil": {
+    "hlb": 13.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Erca Wilmar Ercasol 13 LH FD"
+  },
+  "trideceth-10": {
+    "hlb": 13.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT10; PCC ROKAnol IT10W; Alcohols, C16-18, + 10 EO"
+  },
+  "trideceth-12": {
+    "hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "PCC ROKAnol IT12; PCC ROKAnol IT12W; Alcohols, C16-18, + 12 EO"
+  },
+  "tridecyl stearate": {
+    "hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Ethox C'Ester TDS"
+  },
+  "triglyceryl monooleate": {
+    "hlb": 6.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Mazol PGO 31K"
+  },
+  "trilaureth-4 phosphate": {
+    "hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Nikkol TLP-4"
+  }
+}

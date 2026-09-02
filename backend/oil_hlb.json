@@ -1,275 +1,1019 @@
 {
-  "almond oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+  "acetophenone": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "anhydrous lanolin usp": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+  "andiroba (carapa guianensis) oil": {
+    "required_hlb": 16.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "apricot kernal oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "apricot (prunus armeniaca) kernel oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "avocado (persea gratissima) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "argan (argania spinosa) kernel oil": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "babassu oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "astaxanthin oleoresin": {
+    "required_hlb": 10.81,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "avocado (persea americana) oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "babassu (attalea speciosa) oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "baobab (adansonia digitata) seed oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "beeswax": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 12.0
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "behenyl alcohol": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette 22"
+  },
+  "benzene": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "bergamot (citrus aurantium bergamia) peel oil": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "bifonazole": {
+    "required_hlb": 2.66,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "black cumin (nigella sativa) seed oil": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "black currant (ribes nigrum) seed oil": {
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "borage (borago officinalis) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "brazil nut oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "brazil nut (bertholletia excelsa) oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "buriti (mauritia flexuosa) fruit oil": {
+    "required_hlb": 6.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "butoconazole": {
+    "required_hlb": 5.52,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "butyl methoxydibenzoylmethane": {
+    "required_hlb": 13.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Avobenzone; Parsol 1789; Merck Eusolex 9020; Ashland Escalol 517; Symrise Neo Heliopan 357"
+  },
+  "butyl stearate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol BS; Hallstar BST-COS"
+  },
+  "c10-30 cholesterol/lanosterol esters": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Super Sterol Liquid"
   },
   "c12-15 alkyl benzoate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 13.0
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol AB; Benzoic Ester"
   },
-  "canola oil (and) fragrance": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "camelina oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "canola oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "candelilla (euphorbia antisyphilitica) wax": {
+    "required_hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "canola (brassica napus) oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Rapeseed Oil"
   },
   "caprylic/capric triglyceride": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 11.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol GTCC; BASF Myritol 312; BASF Myritol 318; Evonik TEGOSOFT CT"
   },
-  "carnauba (copernicia cerifera) wax": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 12.0
+  "carbon tetrachloride": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "carrot (daucus carota sativa) root extract": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+  "cardamom (elettaria cardamomum) seed oil": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "carrot (daucus carota sativa) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+  "carnauba (copernicia prunifera) wax": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Copernicia Cerifera Wax; Brazil Wax"
+  },
+  "carrot (daucus carota) oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "castor (ricinus communis) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 14.0
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Super Refined Castor Oil"
   },
-  "ceresin": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "ceresin wax": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "cetearyl alcohol": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 15.5
+    "required_hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette O; BASF Lanette 1665; BASF Lanette D; Evonik TEGO Alkanol 1618"
+  },
+  "cetearyl ethylhexanoate": {
+    "required_hlb": 8.22,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Lanol 1688"
+  },
+  "cetearyl ethylhexanoate (and) isopropyl myristate": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol CAP"
+  },
+  "cetearyl isononanoate": {
+    "required_hlb": 9.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cetiol SN"
   },
   "cetyl alcohol": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 15.5
+    "required_hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Lanette 16"
   },
   "cetyl esters": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "cetyl esters wax nf": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+  "cetyl esters wax": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol SS pharma"
+  },
+  "cetyl ethylhexanoate": {
+    "required_hlb": 1.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Lanol 1688; Lubrizol Schercemol CO Ester; Evonik TEGOSOFT CO; Berg + Schmidt BergaCare EM-CO MB"
   },
   "cetyl palmitate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar 653; Croda Crodamol CP; BASF Cutina CP"
+  },
+  "cherry (prunus avium) kernel oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "chia (salvia hispanica) seed oil": {
+    "required_hlb": 12.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "chlorobenzene": {
+    "required_hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "chloroform": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "chloronated paraffin": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "citronella (cymbopogon winterianus) herb oil": {
+    "required_hlb": 12.6,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "clove (eugenia caryophyllus) bud oil": {
+    "required_hlb": 12.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "coco-caprylate/caprate": {
+    "required_hlb": 9.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Industrial Quimica Lasem Emolid CC; IOI Oleo Miglyol Coco 810"
   },
   "cocoa (theobroma cacao) butter": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "coconut (cocos nucifera) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cocoyl adipic acid/trimethylolpropane copolymer": {
+    "required_hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol CATC Ester"
+  },
+  "corn (zea mays) oil": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cottonseed (gossypium hirsutum / herbaceum) oil": {
+    "required_hlb": 5.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cucumber (cucumis sativus) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cyclohexane": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "cyclomethicone": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.5
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "cyclopentasiloxane": {
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "decyl acetate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "decyl alcohol": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "decyl isostearate (and) isostearyl isostearate": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol SSA"
+  },
+  "di-ppg-3 myristyl ether adipate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cromollient DP3A"
+  },
+  "dicaprylyl carbonate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "BASF Cetiol CC"
+  },
+  "diisooctyl phthalate": {
+    "required_hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "diisopropyl adipate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 9.0
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol DA Pharma; Lubrizol Schercemol DIA Ester"
+  },
+  "diisopropyl benzene": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "diisostearyl dimer dilinoleate": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol DISD Ester"
+  },
+  "diisostearyl malate": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol DISM Ester; Corum 5015"
   },
   "dimethicone": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 5.0
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Dimethyl Silicone"
   },
-  "dog rose (rosa canina) hips oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "econazole": {
+    "required_hlb": 5.77,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "emu oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "evening primrose (oenothera biennis) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "ethyl benzoate": {
+    "required_hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "garcinia indica seed butter": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "ethyl macadamiate": {
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Cargill Floramac 10"
   },
-  "generic essential oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "ethyl oleate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol EO Pharma"
+  },
+  "ethylhexyl isononanoate (and) isononyl isononanoate": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ethylhexyl methoxycinnamate": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Octinoxate; Merck Eusolex 2292; BASF Uvinul MC 80; Symrise Neo Heliopan AV"
+  },
+  "ethylhexyl methoxycrylene": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Hallstar SolaStay S1"
+  },
+  "ethylhexyl palmitate": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Octyl Palmitate; Croda Crodamol OP; Evonik TEGOSOFT OP"
+  },
+  "ethylhexyl salicylate": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Octisalate; Octyl Salicylate"
+  },
+  "eucalyptus (eucalyptus globulus) leaf oil": {
+    "required_hlb": 9.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "eugenol oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "evening (oenothera biennis) primrose oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "fenticonazole": {
+    "required_hlb": 4.16,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "fluconazole": {
+    "required_hlb": 9.56,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "frankincense (boswellia carterii) oil": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "gasoline": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "geranium (pelargonium graveolens) oil": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "glyceryl isostearate": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cithrol GMIS 40"
+  },
+  "glyceryl tricaprylate/caprate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Medium Chain Triglyceride"
   },
   "grape (vitis vinifera) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hazelnut (corylus avellana) oil": {
+    "required_hlb": 11.7,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "hemp (cannabis sativa) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "hexadecyl alcohol": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "hybrid safflower (carthamus tinctorius) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 9.0
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "hydrogenated vegetable oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 4.0,
-    "note": "Source gives approximate range 3.0-5.0; midpoint used"
+    "required_hlb": 3.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "isoconazole": {
+    "required_hlb": 6.01,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "isodecyl alcohol": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "isohexadecyl alcohol": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "isononyl isononanoate": {
+    "required_hlb": 2.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Lanol 99"
+  },
+  "isopropyl isostearate": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol IPIS"
+  },
+  "isopropyl lanolate": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "isopropyl myristate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 11.5
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "KLK Palmester 1512; Evonik TEGOSOFT M"
   },
   "isopropyl palmitate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 11.5
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "KLK Palmester 1517"
   },
-  "jojoba (buxus chinensis) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+  "isostearic acid": {
+    "required_hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "kukui nut (aleurites moluccana seed) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "isostearyl hydroxystearate": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol SHS Ester"
+  },
+  "isostearyl isostearate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol ISIS; KLK Palmester 9000; Lubrizol Schercemol 1818 Ester"
+  },
+  "japanese camellia (camellia japonica) seed oil": {
+    "required_hlb": 6.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "jojoba (simmondsia chinensis) seed oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "karanja (pongamia glabra) seed oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "kerosene": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ketoconazole": {
+    "required_hlb": 10.39,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "kiwi (actinidia chinensis) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "kokum (garcinia indica) seed butter": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "kukui (aleurites moluccana) nut oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "lanolin": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "lanolin usp": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+  "laurel (laurus nobilis) oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "macadamia (macadamia ternifolia) nut oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "lauric acid": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "lauryl alcohol": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "lauryl amine": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "lauryl peg-9 polydimethylsiloxyethyl dimethicone": {
+    "required_hlb": 3.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6038"
+  },
+  "lavender (lavandula angustifolia) oil": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "lemon (citrus x limon) peel oil": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "lignoceryl erucate": {
+    "required_hlb": 6.81,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "linoleic acid": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "linseed (linum usitatissimum) oil": {
+    "required_hlb": 3.23,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Flaxseed Oil"
+  },
+  "lippia origanoides oil": {
+    "required_hlb": 12.1,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "liquid paraffin": {
+    "required_hlb": 11.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Paraffinum Liquidum"
+  },
+  "macadamia (macadamia integrifolia) nut oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "mango (mangifera indica) seed butter": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "mango (mangifera indica) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "marula (sclerocarya birrea) seed oil": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "meadowfoam (limnanthes alba) seed oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "merrill (amesiodendron chinense) hu oil": {
+    "required_hlb": 6.2,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "methyl phenyl silicone": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "methyl silicone": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "miconazole": {
+    "required_hlb": 6.01,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "mikan (citrus unshiu) fruit oil": {
+    "required_hlb": 14.8,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "mikan (citrus unshiu) peel oil": {
+    "required_hlb": 15.4,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "mineral oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "mineral oil nf": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 10.0
+  "moringa (moringa oleifera) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "myristyl myristate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+    "required_hlb": 7.52,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Evonik TEGOSOFT MM MB"
   },
-  "olive (olea europaea) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "neem (azadirachta indica) oil": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "peanut oil nf": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+  "neopentyl glycol diethylhexanoate": {
+    "required_hlb": 9.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol NGDO Ester"
+  },
+  "nonylphenol": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "octyl methoxycinnamate": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "octyldodecanol": {
+    "required_hlb": 10.9,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "octyldodecyl myristate": {
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "oleic acid": {
+    "required_hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "oleyl alcohol": {
+    "required_hlb": 13.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "oleyl oleate": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Super Refined Oleyl Oleate"
+  },
+  "olive (olea europaea) fruit oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "orthodichlorobenzene": {
+    "required_hlb": 13.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "palm (elaeis guineensis) oil": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "palmitic acid": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "paraffin wax": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "passion fruit (passiflora edulis) seed oil": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "pca dimethicone": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Sensasil PCA"
+  },
+  "peach (prunus persica) kernel oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peanut (arachis hypogaea) oil": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "peg-3 dimethicone": {
+    "required_hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6015"
+  },
+  "peg-9 dimethicone": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6013"
+  },
+  "peg-9 methyl ether dimethicone": {
+    "required_hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6016"
+  },
+  "peg-9 polydimethylsiloxyethyl dimethicone": {
+    "required_hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6028; Shin-Etsu KF-6028P"
+  },
+  "peg-10 dimethicone": {
+    "required_hlb": 4.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6017"
+  },
+  "peg-11 methyl ether dimethicone": {
+    "required_hlb": 14.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6011"
+  },
+  "peg-32 methyl ether dimethicone": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6004"
+  },
+  "peg/ppg-20/22 butyl ether dimethicone": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Shin-Etsu KF-6012"
+  },
+  "pentaerythrityl tetraisostearate": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol PTIS"
+  },
+  "peppermint (mentha piperita) oil": {
+    "required_hlb": 12.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "perfluoro-3-butyltetrahydrofuran": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "FC-75"
+  },
+  "perilla (perilla ocymoides) seed oil": {
+    "required_hlb": 11.91,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "petrolatum": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "petrolatum usp": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "phenyl trimethicone": {
+    "required_hlb": 10.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "pine (pinus palustris) oil": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "pistachio (pistacia vera) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyethylene glycol": {
+    "required_hlb": 20.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyethylene wax": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "polyglyceryl-2 triisostearate": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cithrol PG23IS"
+  },
+  "polyglyceryl-3 diisostearate": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cithrol PG32IS"
+  },
+  "pomegranate (punica granatum) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "poppy (papaver somniferum) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "posaconazole": {
+    "required_hlb": 8.15,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ppg-2 myristyl ether propionate": {
+    "required_hlb": 8.03,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "ppg-3 benzyl ether ethylhexanoate": {
+    "required_hlb": 4.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol SFX"
+  },
+  "ppg-3 benzyl ether myristate": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol STS"
+  },
+  "ppg-3 isostearyl methyl ether": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlamol LST"
+  },
+  "ppg-10 cetyl ether": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlamol PC10"
+  },
+  "ppg-14 butyl ether": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlamol PB14"
   },
   "ppg-15 stearyl ether": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Arlamol PS15E; Evonik TEGOSOFT E"
+  },
+  "prickly pear (opuntia ficus-indica) seed oil": {
+    "required_hlb": 8.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "propylene glycol (and) dicaprylate/dicaprate": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol PC Pharma"
+  },
+  "propylene glycol isostearate": {
+    "required_hlb": 12.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Cithrol PGMIS; BASF Myritol PGIS"
+  },
+  "pumpkin (cucurbita pepo) seed oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "red raspberry (rubus idaeus) seed oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "retinyl palmitate": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Vitamin A"
   },
   "rice (oryza sativa) bran oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "rosmarinus officinalis (rosemary) leaf extract": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "ricinoleic acid": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "rose hips (rosa canina) oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "rosemary (rosmarinus officinalis) leaf extract": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "rosemary (rosmarinus officinalis) oil": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sacha inchi (plukenetia volubilis) seed oil": {
+    "required_hlb": 8.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "safflower (carthamus tinctorius) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sea buckthorn (hippophae rhamnoides) fruit oil": {
+    "required_hlb": 9.75,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "sertaconazole": {
+    "required_hlb": 5.93,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "sesame (sesamum indicum) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "sesame oil nf": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
-  },
-  "shea butter (butyrospermum parkii)": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 8.0
+  "shea (butyrospermum parkii) butter": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Karite Butter"
   },
   "soybean (glycine soja) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
-  "soybean oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "squalane": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "star anise (illicium verum) oil": {
+    "required_hlb": 16.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "stearic acid": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 15.0
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "stearyl alcohol": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 15.5
+    "required_hlb": 15.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "1-Octadecanol; BASF Lanette 18"
   },
   "sunflower (helianthus annuus) seed oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "sweet almond (prunus amygdalus dulcis) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "tamanu (calophyllum inophyllum) seed oil": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "terconazole": {
+    "required_hlb": 14.26,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "thyme (thymus vulgaris) oil": {
+    "required_hlb": 9.3,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   },
   "tocopherol": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 6.0
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Vitamin E"
   },
-  "wheat germ (trictum vulgare) oil": {
-    "source": "ResearchGate compiled reference (\"Required HLB for Oils/Lipids\", J. Canselier discussion thread attachment)",
-    "required_hlb": 7.0
+  "toluene": {
+    "required_hlb": 15.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "tricresyl phosphate": {
+    "required_hlb": 17.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "tridecyl alcohol": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "tridecyl neopentanoate": {
+    "required_hlb": 9.88,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "triheptanoin": {
+    "required_hlb": 11.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Seppic Lanol 37T; Oxi-Med Miglyol T-C7; Inolex SustOleo MCT"
+  },
+  "triisostearin": {
+    "required_hlb": 8.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol GTIS"
+  },
+  "triisostearoyl polyglyceryl-3 dimer dilinoleate": {
+    "required_hlb": 10.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol PTID Ester"
+  },
+  "triisostearyl citrate": {
+    "required_hlb": 9.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Lubrizol Schercemol TISC Ester"
+  },
+  "trimethylolpropane triisostearate": {
+    "required_hlb": 6.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Croda Crodamol TTIS"
+  },
+  "turmeric (curcuma longa) oil": {
+    "required_hlb": 18.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "undecane": {
+    "required_hlb": 11.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "voriconazole": {
+    "required_hlb": 8.24,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "walnut (juglans regia) seed oil": {
+    "required_hlb": 7.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "watermelon (citrullus lanatus) seed oil": {
+    "required_hlb": 6.5,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "wheat (triticum vulgare) germ oil": {
+    "required_hlb": 7.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
+  },
+  "wintergreen (gaultheria procumbens) oil": {
+    "required_hlb": 16.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)",
+    "brand": "Methyl Salicylate"
+  },
+  "xylene": {
+    "required_hlb": 14.0,
+    "source": "hlbcalc.com/materials (Toro Guapo compiled reference)"
   }
 }
