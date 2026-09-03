@@ -1,9 +1,9 @@
 # import Chem package and mods
 from rdkit import Chem
-from rdkit.Chem import Descriptors
-from rdkit.Chem import GetPeriodicTable
+from rdkit.Chem import Descriptors , GetPeriodicTable
 
 pt = GetPeriodicTable()
+
 # calculate total molecular weight of input molecule
 def molW(smiles_str):
    mol = Chem.MolFromSmiles(smiles_str)
@@ -19,7 +19,7 @@ def lipoW(smiles_str):
         return "Unknown"
     
     backbone_totalW = 0
-    matches = mol.GetSubstructMatches(Chem.MolFromSmarts("[CH2,CH3]"))
+    matches = mol.GetSubstructMatches(Chem.MolFromSmarts("[CH2,CH3;!$([CH2,CH3][OX2])]"))
     for group in matches:
         for index in group:
             atom = mol.GetAtomWithIdx(index)
