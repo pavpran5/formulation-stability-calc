@@ -15,6 +15,15 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 - Routes purely on formal charge (`[!+0]`). Molecules stored in a neutral/
   protonated form (e.g. a fatty acid soap as -COOH instead of -COO⁻) will be
   misclassified as non-ionic even though they behave ionically in solution.
+  CONFIRMED via testing: lauric acid as `CCCCCCCCCCCC(=O)O` (neutral) routes
+  to griffin; the identical molecule written as `CCCCCCCCCCCC(=O)[O-]`
+  (deprotonated) correctly routes to davies. Same real molecule, different
+  result, purely from how the SMILES is written.
+- Deeper issue underneath the above: which form is "correct" for a given
+  molecule actually depends on formulation pH relative to the molecule's
+  pKa (e.g. lauric acid, pKa ~4.9, is meaningfully ionized at typical
+  cosmetic pH). Static formal-charge checking on a single input string can
+  never capture this — a real fix would need pH as an input, not just SMILES.
 
 ## Griffin (hlb.py / descriptors.py)
 - `lipoW()` uses `[CH2,CH3;!$([CH2,CH3][OX2])]` to exclude PEG/ether-adjacent
@@ -52,6 +61,24 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   toluene, etc.) are included and should probably be filtered out or flagged.
 - These files are not yet reliable as a direct INCI-keyed lookup — reconciling
   names against the real INCI dictionary is still an open task.
+
+## pH / pKa awareness (not started)
+- RDKit has no built-in pKa calculation — unlike molecular weight or
+  substructure matching, pKa isn't derivable from structure alone; it
+  requires either real experimental data, a quantum-chemistry calculation
+  (e.g. MOPAC), or a dedicated ML model (e.g. MolGpKa), none of which are
+  part of RDKit itself.
+- Classifier currently has no concept of pH at all — it only looks at the
+  static formal charge in the input SMILES (see classifier.py limitation
+  above). A more realistic classifier would take formulation pH as a second
+  input, compare it to the molecule's pKa, and route to davies/griffin
+  based on the ionization state at that pH — not the as-written SMILES.
+- Practical path forward, consistent with how other unknown structural
+  properties were handled (required-HLB, Davies group values): a small
+  static reference table of pKa values for common ionizable groups
+  (carboxylic acids ~4-5, sulfate esters ~strongly acidic/always ionized,
+  amines ~9-10), rather than computing pKa live. Bigger scope than a single
+  SMARTS fix — treat as its own future module, not a quick patch.
 
 ## Required-HLB-of-oil (tier 3)
 - Croda internal data integration is blocked until post-MVP data access is
