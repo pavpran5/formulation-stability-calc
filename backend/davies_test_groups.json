@@ -15,7 +15,7 @@
     "type": "hydrophilic"
   },
   "free_hydroxyl": {
-    "smarts": "[OX2H]",
+    "smarts": "[OX2H;!$([OX2H][CX3]=[OX1])]",
     "value": 1.9,
     "type": "hydrophilic"
   },
