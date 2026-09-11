@@ -17,9 +17,8 @@ def lipoW(smiles_str):
     mol = Chem.MolFromSmiles(smiles_str)
     if mol is None:
         return "Unknown"
-    
     backbone_totalW = 0
-    matches = mol.GetSubstructMatches(Chem.MolFromSmarts("[CH2,CH3;!$([CH2,CH3][OX2])]"))
+    matches = mol.GetSubstructMatches(Chem.MolFromSmarts("[CH2,CH3;!$([CH2,CH3][OX2;$([OX2]([#6])[#6])])]"))
     for group in matches:
         for index in group:
             atom = mol.GetAtomWithIdx(index)
