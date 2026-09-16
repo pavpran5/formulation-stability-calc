@@ -2,31 +2,37 @@
   "sulfate": {
     "smarts": "OS(=O)(=O)[O-]",
     "value": 38.7,
-    "type": "hydrophilic"
+    "type": "hydrophilic",
+    "display_name": "-SO4²⁻"
   },
   "carboxylic_acid": {
     "smarts": "[CX3](=O)[OX2H1]",
     "value": 2.1,
-    "type": "hydrophilic"
+    "type": "hydrophilic",
+    "display_name": "-COOH"
   },
   "sodium_carboxylate": {
     "smarts": "[CX3](=O)[O-]",
     "value": 19.1,
-    "type": "hydrophilic"
+    "type": "hydrophilic",
+    "display_name": "R-COO⁻-Na⁺"
   },
   "free_hydroxyl": {
     "smarts": "[OX2H;!$([OX2H][CX3]=[OX1])]",
     "value": 1.9,
-    "type": "hydrophilic"
+    "type": "hydrophilic",
+    "display_name": "-OH"
   },
   "ether": {
     "smarts": "[OX2]([#6])[#6]",
     "value": 1.3,
-    "type": "hydrophilic"
+    "type": "hydrophilic",
+    "display_name": "R-O-R'"
   },
   "ch2_ch3_tail": {
     "smarts": "[CH2,CH3;!$([CH2,CH3][OX2])]",
     "value": 0.475,
-    "type": "lipophilic"
+    "type": "lipophilic",
+    "display_name": "-CH2-CH3 tail"
   }
 }
