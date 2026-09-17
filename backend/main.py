@@ -14,11 +14,14 @@ from backend.hlb import davies_hlb , griffin_hlb
 # import structure summary
 from backend.structure_summary import structure_summary
 
+# import INCI to Smiles lookup and conversion
+from backend.inci_lookup import inci_to_smiles
+
 # output for hlb gap score
 @app.get("/score")
-def get_score(smiles: str, oil: str):
-    result = pipeline(smiles, oil)
-    return {"score": result}
+def get_score(surfactant_name: str, oil: str):
+    smiles = inci_to_smiles(surfactant_name)
+    return {"score": pipeline(smiles, oil)}
 
 # output for individual hlb scores
 @app.get("/hlb")
@@ -31,6 +34,6 @@ def get_hlb(smiles: str):
 
 # output for structure summary
 @app.get("/summary")
-def get_summary(smiles: str):
-    summary = structure_summary(smiles)
-    return summary
+def get_summary(inci_name: str):
+    smiles = inci_to_smiles(inci_name)
+    return structure_summary(smiles)
