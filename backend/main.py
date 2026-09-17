@@ -25,7 +25,8 @@ def get_score(surfactant_name: str, oil: str):
 
 # output for individual hlb scores
 @app.get("/hlb")
-def get_hlb(smiles: str):
+def get_hlb(inci_name: str):
+    smiles = inci_to_smiles(inci_name)
     route = smiles_input(smiles)
     if route == "griffin":
         return {"hlb": griffin_hlb(smiles)}
