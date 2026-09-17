@@ -32,3 +32,10 @@ def pubchem_lookup(inci_name):
         cursor.execute("INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)", (inci_name, smiles, "pubchem", today))
         conn.commit()
         return smiles
+
+# INCI to SMILES Conversion
+def inci_to_smiles(inci_name):
+    smiles = inci_lookup(inci_name)
+    if smiles is None:
+        smiles = pubchem_lookup(inci_name)
+    return smiles
