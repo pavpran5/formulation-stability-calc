@@ -21,6 +21,8 @@ from backend.inci_lookup import inci_to_smiles
 @app.get("/score")
 def get_score(surfactant_name: str, oil: str):
     smiles = inci_to_smiles(surfactant_name)
+    if smiles is None:
+            raise HTTPException(status_code=404, detail= "Ingredient not found")
     return {"score": pipeline(smiles, oil)}
 
 # output for individual hlb scores
@@ -35,9 +37,10 @@ def get_hlb(inci_name: str):
     else:
         return {"hlb": davies_hlb(smiles)}
     
-
 # output for structure summary
 @app.get("/summary")
 def get_summary(inci_name: str):
     smiles = inci_to_smiles(inci_name)
+    if smiles is None:
+            raise HTTPException(status_code=404, detail= "Ingredient not found")
     return structure_summary(smiles)
