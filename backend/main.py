@@ -1,5 +1,5 @@
 # import Fast API
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 app = FastAPI() 
 
 # import pipeline from backend
@@ -27,11 +27,14 @@ def get_score(surfactant_name: str, oil: str):
 @app.get("/hlb")
 def get_hlb(inci_name: str):
     smiles = inci_to_smiles(inci_name)
+    if smiles is None:
+        raise HTTPException(status_code=404, detail= "Ingredient not found")
     route = smiles_input(smiles)
     if route == "griffin":
         return {"hlb": griffin_hlb(smiles)}
     else:
         return {"hlb": davies_hlb(smiles)}
+    
 
 # output for structure summary
 @app.get("/summary")
