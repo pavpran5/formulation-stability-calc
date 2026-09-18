@@ -46,6 +46,10 @@ def inci_to_smiles(inci_name):
     smiles = inci_lookup(inci_name)
     if smiles is None:
         smiles = pubchem_lookup(inci_name)
+    elif smiles == "NOT_FOUND":
+        return None
+    else:
+        return smiles
     return smiles
 
 # INCI splitter for multi-component compounds
