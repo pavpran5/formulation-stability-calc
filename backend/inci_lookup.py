@@ -54,5 +54,7 @@ def inci_split(inci_name):
         else:
             smiles_fragments = smiles.split(".")
             for fragment in smiles_fragments:
-                fragments.append(structure_summary(fragment))
+                summary = structure_summary(fragment)
+                summary["source_ingredient"] = inci
+                fragments.append(summary)
     return fragments
