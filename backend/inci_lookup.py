@@ -7,6 +7,9 @@ import pubchempy as pcp
 # import date and time mod
 from datetime import date
 
+# import structure summary
+from backend.structure_summary import structure_summary
+
 # INCI name lookup and smiles conversion
 def inci_lookup(inci_name):
     conn = sqlite3.connect("backend/compounds.db")
@@ -39,3 +42,17 @@ def inci_to_smiles(inci_name):
     if smiles is None:
         smiles = pubchem_lookup(inci_name)
     return smiles
+
+# INCI splitter for multi-component compounds
+def inci_split(inci_name):
+    fragments = []
+    split = inci_name.split(' (and) ')
+    for inci in split:
+        smiles = inci_to_smiles(inci)
+        if smiles is None:
+            fragments.append({"name": inci, "status": "not found"})
+        else:
+            smiles_fragments = smiles.split(".")
+            for fragment in smiles_fragments:
+                fragments.append(structure_summary(fragment))
+    return fragments
