@@ -26,6 +26,11 @@ def inci_lookup(inci_name):
 def pubchem_lookup(inci_name):
     compound = pcp.get_compounds(inci_name, 'name')
     if len(compound) == 0:
+        conn = sqlite3.connect("backend/compounds.db")
+        cursor = conn.cursor()
+        today = str(date.today())
+        cursor.execute("INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)", (inci_name, "NOT_FOUND", "NA", today))
+        conn.commit()
         return None
     else:
         smiles = compound[0].smiles
