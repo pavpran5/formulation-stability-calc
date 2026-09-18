@@ -1,4 +1,4 @@
-# import davies test functional groups JSON from backend
+# import davies test functional groups JSON
 from backend.hlb import davies_fxgroup
 
 # import molecular weight function, hlb formulas, and hlb function classifier
@@ -51,5 +51,5 @@ def structure_summary(smiles_str):
         "Functional Groups:": present_groups,
         "Summed Functional Group Weight:": round(group_weight, 3),
         "% Polar Mass:": round(polar_mass, 3),
-        "HLB Score:": round(hlb, 1)
+        "HLB Score:": round(hlb, 1),
     }
