@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import cholesterolData from './data/cholesterol.json'
 
 function App() {
   const mountRef = useRef(null)
@@ -9,34 +10,45 @@ function App() {
     scene.background = new THREE.Color(0xfafbfc)
 
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-    camera.position.z = 5
+    camera.position.z = 15
 
     const renderer = new THREE.WebGLRenderer({ antialias: true })
     renderer.setSize(window.innerWidth, window.innerHeight)
     mountRef.current.appendChild(renderer.domElement)
 
-    const geometry = new THREE.SphereGeometry(0.5, 32, 32)
-    const material = new THREE.MeshStandardMaterial({ color: 0x4a7ba6 })
-    const sphere = new THREE.Mesh(geometry, material)
-    scene.add(sphere)
+    function createAtom(position, color) {
+      const geometry = new THREE.SphereGeometry(0.25, 32, 32)
+      const material = new THREE.MeshStandardMaterial({ color: color })
+      const sphere = new THREE.Mesh(geometry, material)
+      sphere.position.set(position[0], position[1], position[2])
+      return sphere
+    }
 
-    const geometry2 = new THREE.SphereGeometry(0.5, 32, 32)
-    const material2 = new THREE.MeshStandardMaterial({ color: 0x4a7ba6 })
-    const sphere2 = new THREE.Mesh (geometry2, material2)
-    sphere2.position.x = 1.5
-    scene.add(sphere2)
+    for (const atom of cholesterolData.atoms) {
+      const atom_position = createAtom(atom.position, 0x4a7ba6)
+      scene.add(atom_position)
+    }
+    
+    function createBond(pos1, pos2) {
+      const v1 = new THREE.Vector3(pos1[0], pos1[1], pos1[2])
+      const v2 = new THREE.Vector3(pos2[0], pos2[1], pos2[2])
+      const distance = v1.distanceTo(v2)
+      const midpoint = new THREE.Vector3()
+      midpoint.addVectors(v1, v2).multiplyScalar(0.5)
+      
+      const geometry2 = new THREE.CylinderGeometry(0.05, 0.05, distance, 10)
+      const material2 = new THREE.MeshStandardMaterial({color: 0x4a7ba6})
+      const bond = new THREE.Mesh(geometry2, material2)
+      bond.position.copy(midpoint)
+      bond.lookAt(v2)
+      bond.rotateX(Math.PI /2 )
+      return bond
+    }
 
-    const geometry3 = new THREE.CylinderGeometry(0.05, 0.05, 1.5, 8)
-    const material3 = new THREE.MeshStandardMaterial({color: 0x4a7ba6})
-    const cylinder = new THREE.Mesh(geometry3, material3)
-    const distance = sphere.position.distanceTo(sphere2.position)
-    const midpoint = new THREE.Vector3()
-    midpoint.addVectors(sphere.position, sphere2.position).multiplyScalar(0.5)
-    cylinder.position.copy(midpoint)
-    cylinder.lookAt(sphere2.position);
-    cylinder.rotateX(Math.PI / 2)
-    scene.add(cylinder)
-
+    for (const bond of cholesterolData.bonds) {
+      const bond_orientation = createBond(cholesterolData.atoms[bond[0]].position, cholesterolData.atoms[bond[1]].position)
+      scene.add(bond_orientation)
+    }
     const light = new THREE.DirectionalLight(0xffffff, 1)
     light.position.set(5, 5, 5)
     scene.add(light)
@@ -46,7 +58,6 @@ function App() {
 
     function animate() {
       requestAnimationFrame(animate)
-      sphere.rotation.y += 0.01
       renderer.render(scene, camera)
     }
     animate()
