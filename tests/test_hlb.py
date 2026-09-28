@@ -1,5 +1,5 @@
 # import hlb gap formula for test
-from backend.score import hlb_gap
+from backend.v2.score import hlb_gap
 
 # import griffin and davies
 from backend.hlb import griffin_hlb ,  davies_hlb

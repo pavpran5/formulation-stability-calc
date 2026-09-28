@@ -1,11 +1,11 @@
 # import functions from classifier, score, and hlb
 from backend.classifier import smiles_input
 from backend.hlb import davies_hlb , griffin_hlb
-from backend.score import score
+from backend.v2.score import score
 import json
 
 # import oil hlb data
-oil_hlb = json.load(open("backend/oil_hlb.json"))
+oil_hlb = json.load(open("backend/v2/oil_hlb.json"))
 
 # pipeline from smiles input to final score
 def pipeline(smiles_str , oil_str):
