@@ -1,26 +1,13 @@
-# import SQLite mod
 import sqlite3
-
-# import PubChemPy for secondary search after local cache check
-import pubchempy as pcp
-
-# import Chem from rdkit
-from rdkit import Chem
-
-# import date and time mod
 from datetime import date
 
-# import structure summary
-from backend.structure_summary import structure_summary
+import pubchempy as pcp
+from rdkit import Chem
 
-# import classifier
 from backend.classifier import smiles_input
-
-# import hlb compute
+from backend.descriptors import molW
 from backend.hlb import compute_hlb
-
-# import molecular weight calculation
-from backend.hlb import molW
+from backend.structure_summary import structure_summary
 
 # INCI name lookup and smiles conversion
 def inci_lookup(inci_name):
