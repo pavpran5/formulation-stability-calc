@@ -10,7 +10,7 @@ from backend.hlb import compute_hlb
 from backend.structure_summary import structure_summary
 
 # INCI name lookup and smiles conversion
-def inci_lookup(inci_name):
+def cache_lookup(inci_name):
     conn = sqlite3.connect("backend/compounds.db")
     cursor = conn.cursor()
     cursor.execute("SELECT smiles FROM compounds WHERE inci_name = ?", (inci_name,))
@@ -46,7 +46,7 @@ def pubchem_lookup(inci_name):
 
 # INCI to SMILES Conversion
 def inci_to_smiles(inci_name):
-    smiles = inci_lookup(inci_name)
+    smiles = cache_lookup(inci_name)
     if smiles is None:
         smiles = pubchem_lookup(inci_name)
     elif smiles == "NOT_FOUND":

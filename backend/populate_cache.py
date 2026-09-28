@@ -3,7 +3,7 @@ import csv
 import time
 
 # import INCI lookup and INCI to SMILES converter
-from backend.inci_lookup import inci_lookup, inci_to_smiles
+from backend.inci_lookup import cache_lookup, inci_to_smiles
 
 # set test limit for CSV lines
 TEST_LIMIT = 10000
@@ -16,7 +16,7 @@ with open("backend/local_cache.csv") as f:
         if count >= TEST_LIMIT:
             break
         name = row["inci_name"]
-        if inci_lookup(name) is not None:
+        if cache_lookup(name) is not None:
             continue
         result = inci_to_smiles(name)
         print(count, name, "->", result)
