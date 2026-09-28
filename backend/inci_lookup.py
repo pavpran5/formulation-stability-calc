@@ -4,11 +4,23 @@ import sqlite3
 # import PubChemPy for secondary search after local cache check
 import pubchempy as pcp
 
+# import Chem from rdkit
+from rdkit import Chem
+
 # import date and time mod
 from datetime import date
 
 # import structure summary
 from backend.structure_summary import structure_summary
+
+# import classifier
+from backend.classifier import smiles_input
+
+# import hlb compute
+from backend.hlb import compute_hlb
+
+# import molecular weight calculation
+from backend.hlb import molW
 
 # INCI name lookup and smiles conversion
 def inci_lookup(inci_name):
@@ -87,6 +99,42 @@ def blend_ratio(components):
 
     return blended_hlb
 
-    
+# collapse one INCI name into a single HLB and a single molecular weight,
+# so it can be blended with other named ingredients using the user's ratios
+def resolve_ingredient(inci_name):
+    smiles = inci_to_smiles(inci_name)
+    if smiles is None:
+        return None
+
+    # keep real molecules only, dropping single-atom pieces like [Na+] or water
+    fragments = []
+    for fragment in smiles.split("."):
+        fragment_mol = Chem.MolFromSmiles(fragment)
+        if fragment_mol is not None and fragment_mol.GetNumHeavyAtoms() > 1:
+            fragments.append(fragment)
+
+    if len(fragments) == 0:
+        return None
+
+    # no real ratio exists inside one named ingredient, so default to an equal split
+    share = 100 / len(fragments)
+
+    components = []
+    for fragment in fragments:
+        components.append({
+            "hlb": compute_hlb(fragment),
+            "molecular weight": molW(fragment),
+            "ratio": share
+        })
+
+    blended_hlb = blend_ratio(components)
+
+    # effective molecular weight of the mixture: total mass / total moles
+    total_moles = 0
+    for component in components:
+        total_moles += component['ratio'] / component['molecular weight']
+    effective_mw = 100 / total_moles
+
+    return {"hlb": blended_hlb, "molecular weight": effective_mw}
             
                 

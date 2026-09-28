@@ -8,6 +8,9 @@ davies_fxgroup = json.load(open("backend/davies_test_groups.json"))
 # import Chem package from rdkit
 from rdkit import Chem
 
+# import classifier
+from backend.classifier import smiles_input
+
 # Griffin Method
 # HLB = 20 * Mh/MMh
 # Mh = hydrophilic portion of molecule 
@@ -46,3 +49,10 @@ def davies_hlb(smiles_str):
         else:
             lipophilic += [group_info['value']] * count
     return davies_method(hydrophilic , lipophilic)
+
+# picks griffin or davies based on the classifier, so callers don't repeat that decision
+def compute_hlb(smiles_str):
+    if smiles_input(smiles_str) == "davies":
+        return davies_hlb(smiles_str)
+    else:
+        return griffin_hlb(smiles_str)
