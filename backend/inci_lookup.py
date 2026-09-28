@@ -24,7 +24,11 @@ def inci_lookup(inci_name):
 
 # secondary Pubchem search
 def pubchem_lookup(inci_name):
-    compound = pcp.get_compounds(inci_name, 'name')
+    try:
+        compound = pcp.get_compounds(inci_name, 'name')
+    except Exception:
+        return None
+
     if len(compound) == 0:
         conn = sqlite3.connect("backend/compounds.db")
         cursor = conn.cursor()
@@ -52,7 +56,7 @@ def inci_to_smiles(inci_name):
         return smiles
     return smiles
 
-# INCI splitter for multi-component compounds
+# INCI splitter for multi-compound emulsifiers
 def inci_split(inci_name):
     fragments = []
     split = inci_name.split(' (and) ')
@@ -67,3 +71,22 @@ def inci_split(inci_name):
                 summary["source_ingredient"] = inci
                 fragments.append(summary)
     return fragments
+
+# blend ratio for multi-compound emulsifiers
+def blend_ratio(components):
+    total_moles = 0
+    for component in components:
+        moles = component['ratio'] / component['molecular weight']
+        total_moles += moles
+
+    blended_hlb = 0
+    for component in components:
+        moles = component['ratio'] / component['molecular weight']
+        mole_fraction = moles / total_moles
+        blended_hlb += mole_fraction * component['hlb']
+
+    return blended_hlb
+
+    
+            
+                
