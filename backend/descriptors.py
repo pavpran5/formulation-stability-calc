@@ -1,18 +1,19 @@
-# import Chem package and mods
 from rdkit import Chem
-from rdkit.Chem import Descriptors , GetPeriodicTable
+from rdkit.Chem import Descriptors, GetPeriodicTable
 
 pt = GetPeriodicTable()
 
-# calculate total molecular weight of input molecule
-def molW(smiles_str):
-   mol = Chem.MolFromSmiles(smiles_str)
-   if mol is None:
-      return "Unknown"
-   weight = Descriptors.MolWt(mol)
-   return weight
 
-# calculate lipophilic tail molecular weight of input molecule
+# total molecular weight of the molecule
+def molW(smiles_str):
+    mol = Chem.MolFromSmiles(smiles_str)
+    if mol is None:
+        return "Unknown"
+    weight = Descriptors.MolWt(mol)
+    return weight
+
+
+# molecular weight of the lipophilic tail (CH2/CH3 carbons, plus their hydrogens)
 def lipoW(smiles_str):
     mol = Chem.MolFromSmiles(smiles_str)
     if mol is None:

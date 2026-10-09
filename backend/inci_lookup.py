@@ -2,26 +2,33 @@ import sqlite3
 from datetime import date
 
 import pubchempy as pcp
-from rdkit import Chem
 
-from backend.classifier import smiles_input
-from backend.descriptors import molW
-from backend.hlb import compute_hlb
 from backend.structure_summary import structure_summary
 
-# INCI name lookup and smiles conversion
+
+# look up an INCI name in the local cache
 def cache_lookup(inci_name):
     conn = sqlite3.connect("backend/compounds.db")
     cursor = conn.cursor()
     cursor.execute("SELECT smiles FROM compounds WHERE inci_name = ?", (inci_name,))
     result = cursor.fetchone()
-
     if result is None:
         return None
-    else:
-        return result[0]
+    return result[0]
 
-# secondary Pubchem search
+
+# store a lookup result (a real SMILES, or "NOT_FOUND") in the local cache
+def save_to_cache(inci_name, smiles, source):
+    conn = sqlite3.connect("backend/compounds.db")
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)",
+        (inci_name, smiles, source, str(date.today())),
+    )
+    conn.commit()
+
+
+# ask PubChem, and remember the answer either way
 def pubchem_lookup(inci_name):
     try:
         compound = pcp.get_compounds(inci_name, 'name')
@@ -29,33 +36,25 @@ def pubchem_lookup(inci_name):
         return None
 
     if len(compound) == 0:
-        conn = sqlite3.connect("backend/compounds.db")
-        cursor = conn.cursor()
-        today = str(date.today())
-        cursor.execute("INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)", (inci_name, "NOT_FOUND", "NA", today))
-        conn.commit()
+        save_to_cache(inci_name, "NOT_FOUND", "NA")
         return None
-    else:
-        smiles = compound[0].smiles
-        conn = sqlite3.connect("backend/compounds.db")
-        cursor = conn.cursor()
-        today = str(date.today())
-        cursor.execute("INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)", (inci_name, smiles, "pubchem", today))
-        conn.commit()
-        return smiles
 
-# INCI to SMILES Conversion
-def inci_to_smiles(inci_name):
-    smiles = cache_lookup(inci_name)
-    if smiles is None:
-        smiles = pubchem_lookup(inci_name)
-    elif smiles == "NOT_FOUND":
-        return None
-    else:
-        return smiles
+    smiles = compound[0].smiles
+    save_to_cache(inci_name, smiles, "pubchem")
     return smiles
 
-# INCI splitter for multi-compound emulsifiers
+
+# INCI name -> SMILES: cache first, PubChem only for names never tried before
+def inci_to_smiles(inci_name):
+    smiles = cache_lookup(inci_name)
+    if smiles == "NOT_FOUND":
+        return None
+    if smiles is None:
+        return pubchem_lookup(inci_name)
+    return smiles
+
+
+# split a multi-part INCI name on "(and)" and summarize every structure in it
 def inci_split(inci_name):
     fragments = []
     split = inci_name.split(' (and) ')
@@ -71,7 +70,8 @@ def inci_split(inci_name):
                 fragments.append(summary)
     return fragments
 
-# blend ratio for multi-compound emulsifiers
+
+# mole-fraction-weighted HLB for a blend; components are dicts with hlb, molecular weight, ratio
 def blend_ratio(components):
     total_moles = 0
     for component in components:
@@ -86,42 +86,7 @@ def blend_ratio(components):
 
     return blended_hlb
 
-# collapse one INCI name into a single HLB and a single molecular weight,
-# so it can be blended with other named ingredients using the user's ratios
-def resolve_ingredient(inci_name):
-    smiles = inci_to_smiles(inci_name)
-    if smiles is None:
-        return None
 
-    # keep real molecules only, dropping single-atom pieces like [Na+] or water
-    fragments = []
-    for fragment in smiles.split("."):
-        fragment_mol = Chem.MolFromSmiles(fragment)
-        if fragment_mol is not None and fragment_mol.GetNumHeavyAtoms() > 1:
-            fragments.append(fragment)
 
-    if len(fragments) == 0:
-        return None
 
-    # no real ratio exists inside one named ingredient, so default to an equal split
-    share = 100 / len(fragments)
 
-    components = []
-    for fragment in fragments:
-        components.append({
-            "hlb": compute_hlb(fragment),
-            "molecular weight": molW(fragment),
-            "ratio": share
-        })
-
-    blended_hlb = blend_ratio(components)
-
-    # effective molecular weight of the mixture: total mass / total moles
-    total_moles = 0
-    for component in components:
-        total_moles += component['ratio'] / component['molecular weight']
-    effective_mw = 100 / total_moles
-
-    return {"hlb": blended_hlb, "molecular weight": effective_mw}
-            
-                
