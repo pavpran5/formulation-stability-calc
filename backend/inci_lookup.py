@@ -83,19 +83,24 @@ def inci_split(inci_name, ratios):
     return fragments
 
 
-# mole-fraction-weighted HLB for a blend; components are dicts with hlb, molecular weight, ratio
+# mole-fraction-weighted HLB for a blend; each component has hlb, molecular weight, ratio
 def blend_ratio(components):
     total_moles = 0
+    total_ratio = 0
     for component in components:
         moles = component['ratio'] / component['molecular weight']
         total_moles += moles
+        total_ratio += component['ratio']
 
     blended_hlb = 0
     for component in components:
         moles = component['ratio'] / component['molecular weight']
         mole_fraction = moles / total_moles
         blended_hlb += mole_fraction * component['hlb']
-    return blended_hlb
+
+    effective_mw = total_ratio / total_moles
+
+    return {"hlb": blended_hlb, "molecular weight": effective_mw}
 
 
 
