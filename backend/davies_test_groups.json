@@ -30,7 +30,7 @@
     "display_name": "R-O-R'"
   },
   "ch2_ch3_tail": {
-    "smarts": "[CH2,CH3;!$([CH2,CH3][OX2])]",
+    "smarts": "[CH2,CH3;!$([CH2,CH3][OX2;$([OX2]([#6])[#6])])]",
     "value": 0.475,
     "type": "lipophilic",
     "display_name": "-CH2-CH3 tail"

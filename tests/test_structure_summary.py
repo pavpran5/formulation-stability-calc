@@ -22,4 +22,4 @@ def test_sls():
     assert result['Functional Groups:'] == [{'name': 'sulfate', 'display_name': '-SO4²⁻'}]
     assert result['Summed Functional Group Weight:'] == 96.063
     assert result['% Polar Mass:'] == 36.196
-    assert result['HLB Score:'] == 40.5
+    assert result['HLB Score:'] == 40.0

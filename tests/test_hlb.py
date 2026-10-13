@@ -15,7 +15,7 @@ def test_griffin_hlb():
 # test davies method hlb calculation for lauric acid and sodium lauryl sulfate
 def test_davies_hlb():
     assert round(davies_hlb('CCCCCCCCCCCC(=O)O'), 2) == 3.88
-    assert round(davies_hlb('CCCCCCCCCCCCOS(=O)(=O)[O-]'), 2) == 40.48
+    assert round(davies_hlb('CCCCCCCCCCCCOS(=O)(=O)[O-]'), 2) == 40.0
 
 
 
