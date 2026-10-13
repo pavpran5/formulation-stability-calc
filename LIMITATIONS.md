@@ -1,177 +1,196 @@
 # Known Limitations & Future Work
 
-Running list of simplifications, gaps, and unresolved questions in the v1 build.
+Running list of simplifications, gaps, and unresolved questions.
 Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 
-## Scoring formula
-- `F_CPP`, `F_elasticity`, `F_Hansen` (or `exp(-kR_a)`), `F_φ`, `F_DLVO`, `F_process`
-  are all stubbed at `1.0`. Need to investigate: how much each actually matters,
-  where real input data would come from, and how a user would provide it.
-- `α = 0.0604`, `β = 2.098` were least-squares fit to the board's discrete
-  HLB-gap→score table, not from external literature. Needs recalibration
-  against real formulation data eventually.
+**Current scope:** one endpoint, `GET /summary`. It takes an INCI label (one ingredient, or several joined with " (and) ") plus `Name: percent` ratios, and returns a structure summary for every structure, one blended HLB, and a list of anything that blocked the blend. The oil-compatibility score is parked in `backend/v2/`.
+
+## Output scope
+- OPEN: an HLB is computed for any ingredient that resolves to a structure, whether or not it is an emulsifier. Aspirin gets an "HLB Score", but the number only means something for surfactants and emulsifiers. Plan: add a short caveat or label to the output. A real check against a list of known emulsifiers would need data work.
+- MINOR: "not found" entries use the key `name`, while summaries use `source_ingredient`. Align them eventually so a consumer only checks one key.
+- MINOR: summary values are rounded for display (HLB to 1 decimal), and the blend uses those rounded HLBs. The effect is at most 0.05 per ingredient.
 
 ## Classifier (classifier.py)
 - Routes purely on formal charge (`[!+0]`). Molecules stored in a neutral/
-  protonated form (e.g. a fatty acid soap as -COOH instead of -COO⁻) will be
-  misclassified as non-ionic even though they behave ionically in solution.
+  protonated form (e.g. a fatty acid soap as -COOH instead of -COO⁻) are
+  classified as non-ionic even though they behave ionically in solution.
   CONFIRMED via testing: lauric acid as `CCCCCCCCCCCC(=O)O` (neutral) routes
   to griffin; the identical molecule written as `CCCCCCCCCCCC(=O)[O-]`
-  (deprotonated) correctly routes to davies. Same real molecule, different
-  result, purely from how the SMILES is written.
-- Deeper issue underneath the above: which form is "correct" for a given
-  molecule actually depends on formulation pH relative to the molecule's
-  pKa (e.g. lauric acid, pKa ~4.9, is meaningfully ionized at typical
-  cosmetic pH). Static formal-charge checking on a single input string can
-  never capture this — a real fix would need pH as an input, not just SMILES.
+  (deprotonated) correctly routes to davies.
+- Deeper issue underneath: which form is "correct" depends on formulation pH
+  relative to the molecule's pKa (lauric acid, pKa ~4.9, is meaningfully
+  ionized at typical cosmetic pH). Static formal-charge checking on one input
+  string can never capture this — see "pH / pKa awareness" below.
 
 ## Griffin (hlb.py / descriptors.py)
-- `lipoW()` uses `[CH2,CH3;!$([CH2,CH3][OX2])]` to exclude PEG/ether-adjacent
-  carbons from the lipophilic tail mass. This correctly excludes true PEG
-  backbone carbons, but also excludes the *last* tail carbon directly bonded
-  to the connecting ether oxygen (e.g. in a lauryl-PEG structure) — that
-  carbon is arguably still "tail," not PEG, but the current pattern can't
-  distinguish the two. Small (~1 atom) undercount of hydrophilic mass in
-  ethoxylated surfactants specifically. Still open.
-- FIXED: the same pattern also incorrectly excluded the tail carbon adjacent
-  to a plain alcohol -OH, treating it like an ether oxygen. Confirmed on
-  cetyl alcohol: molW-lipoW gave 31.03 before the fix (wrong — one extra
-  CH2 counted as hydrophilic), 17.007 after (correct — matches the real OH
-  group weight). Fix: tightened to require the oxygen be bonded to two
-  carbons specifically (true ether), not just any degree-2 oxygen:
-  `[CH2,CH3;!$([CH2,CH3][OX2;$([OX2]([#6])[#6])])]`. Verified no regression
-  on true ethers (CCOCC still gives 30.0).
-- OPEN QUESTION from the fix above, not yet checked: a sulfate ester's
-  connecting oxygen (e.g. SLS's -O-S(=O)(=O)[O-]) is bonded to one carbon
-  and one sulfur, not two carbons — so it no longer counts as "ether" under
-  the tightened pattern. The tail carbon next to it, previously excluded,
-  is now included in tail count. Need to re-verify SLS's griffin/davies
-  numbers and the existing pytest test (which asserted 40.48) against this
-  new behavior — and decide if including that carbon is actually correct
-  (arguably yes, it's genuinely tail) or needs its own carve-out.
-- Also worth checking: `davies_test_groups.json`'s `ch2_ch3_tail` entry has
-  its own separate copy of this SMARTS string, not automatically synced
-  with descriptors.py. If only descriptors.py was updated, the two tail
-  patterns are now out of sync and Griffin/Davies could disagree on tail
-  boundaries for the same molecule.
+- OPEN: `lipoW()` uses `[CH2,CH3;!$([CH2,CH3][OX2;$([OX2]([#6])[#6])])]`, which
+  excludes carbons bonded to a true ether oxygen (an oxygen bonded to two
+  carbons) from the lipophilic tail mass. That correctly excludes PEG backbone
+  carbons, but it also excludes the *last* tail carbon bonded to the
+  connecting ether oxygen (e.g. in a lauryl-PEG structure), which is
+  arguably still tail. Small (~1 atom) undercount of tail mass in ethoxylated
+  surfactants. Telling a PEG repeat unit apart from the tail's last carbon
+  needs a different approach (match a whole repeat unit and exclude only
+  those atoms), not another tweak to this pattern.
+- FIXED: the pattern used to exclude the tail carbon next to a plain alcohol
+  -OH, treating it like an ether. On cetyl alcohol, molW-lipoW gave 31.03
+  (wrong) before the fix and 17.007 after (matches the real OH group weight).
+  True ethers are still handled (CCOCC still gives 30.0).
+- FIXED: the tail pattern now matches in both places. `ch2_ch3_tail` in
+  `davies_test_groups.json` used an older, simpler pattern, so Griffin and
+  Davies disagreed on what counts as tail. Intended side effect: the carbon
+  next to a sulfate ester's connecting oxygen (bonded to one carbon and one
+  sulfur) now counts as tail. SLS's Davies HLB moved from 40.475 to 40.0, the
+  two tests asserting SLS values were updated to 40.0, and the cetearyl
+  alcohol + SLS 70/30 blend moved from 12.8 to 12.6. The pattern still lives
+  in two places (the JSON and `descriptors.py`), so change both together.
 
-## Davies (in progress)
-- Starting with only 6 well-corroborated groups (sulfate, free carboxylic
-  acid, sodium carboxylate, free hydroxyl, ether, CH2/CH3 tail). Real Davies
-  method covers more groups (esters, PEG repeat unit, amines, aromatics,
-  fluorinated groups, etc.) — table needs expanding over time. Friend may be
-  providing better group data.
-- Tertiary amine (+9.4) and potassium carboxylate (+21.1) values found during
-  sourcing were less independently corroborated than the other 6 — treat with
-  extra caution if/when added.
-- FIXED (previously confirmed via testing on lauric acid, CCCCCCCCCCCC(=O)O):
-  `[OX2H]` (free hydroxyl) was double-matching the -OH already caught by the
-  carboxylic acid pattern, giving 5.78 instead of the correct ~3.88. Updated
-  to `[OX2H;!$([OX2H][CX3]=[OX1])]`, which excludes carbonyl-adjacent
-  oxygens. Verified: lauric acid now gives 3.875; SLS unchanged at 40.475
-  (no free hydroxyl, no regression); ethanol still correctly gets +1.9
-  (genuine free hydroxyl, fix doesn't overcorrect).
-- Ether pattern can similarly overlap with ester linkages.
+## Davies (hlb.py / davies_test_groups.json)
+- Starter table of 6 groups (sulfate, carboxylic acid, sodium carboxylate,
+  free hydroxyl, ether, CH2/CH3 tail). The real method covers many more
+  (esters, PEG repeat unit, amines, aromatics, fluorinated groups, etc.). The
+  file is still named `davies_test_groups.json` from when it was a starter
+  table. A friend may provide better group data.
+- Tertiary amine (+9.4) and potassium carboxylate (+21.1) were less
+  independently corroborated than the other values found during sourcing.
+  Treat them with extra caution if they are added.
+- FIXED: the free hydroxyl pattern double-matched the -OH already caught by
+  the carboxylic acid pattern (lauric acid gave 5.78 instead of 3.875).
+  Pattern is now `[OX2H;!$([OX2H][CX3]=[OX1])]`.
+- OPEN, confirmed: the ether pattern also matches ester oxygens. Aspirin (an
+  ester plus a carboxylic acid) lists "ether" and no ester, and the ester
+  oxygen is scored with the ether value. Candidate fix: exclude carbonyl-
+  attached oxygens from the ether pattern
+  (`[OX2;!$([OX2][CX3]=[OX1])]([#6])[#6]`), but that removes the ester's
+  contribution until an ester entry with a sourced group number exists.
+  Tabled until the group table is expanded.
 
-## Multi-component ingredients & blends
-- FIXED: `inci_split()` now handles two kinds of splitting. INCI strings with
-  " (and) " separators (e.g. Natrineo CR8's "Cetearyl/Cetearyl
-  Polypropanediol-8 Phosphate (and) Cetearyl Alcohol") are split into
-  components, each resolved separately. SMILES strings with "." separators
-  (PubChem's notation for disconnected molecules) are split further, so each
-  fragment gets its own structure_summary. Before this, Cetearyl Alcohol
-  resolved to `CCCCCCCCCCCCCCCCCCO.CCCCCCCCCCCCCCCCO` and was summed as one
-  512.9 g/mol molecule with two hydroxyls — now correctly reported as
-  stearyl alcohol (270.5) and cetyl alcohol (242.4), one -OH each.
-- OPEN: output labeling. Multi-fragment results appear as flat entries in the
-  returned list with nothing tying them back to the original ingredient name
-  they came from. With 2+ components each splitting into fragments, it will
-  be unclear which summary belongs to which input ingredient.
-- OPEN: blend ratios / weighted averaging. A blend like Cetearyl Alcohol is
-  ONE ingredient to a formulator, so they need ONE blended HLB — but that
-  requires the mixing ratio (commercial cetearyl alcohol is roughly 70:30
-  stearyl:cetyl). PubChem's SMILES says which molecules are present, never in
-  what proportion, and ratios vary by manufacturer for the same INCI name.
-  The math is trivial (weighted average by %, as described in the original
-  project notes); the blocker is purely data sourcing.
-  Plan: let the user supply ratios at input time. Later, if/when Croda
-  provides internal data, store ratios in a separate SQLite table alongside
-  their other internal specs. NOT building a curated ratio table by hand.
-- OPEN: proprietary components will never resolve via PubChem (e.g. the
-  Cetearyl/Cetearyl Polypropanediol-8 Phosphate half of Natrineo CR8).
-  Currently returns a `{"name": ..., "status": "not found"}` placeholder,
-  which works. Worth adding a manual-entry path so a user can supply a SMILES
-  for these directly — the `source` column in compounds.db already supports
-  tagging these as "manual" vs "pubchem".
-- OPEN: the splitter only recognizes the exact separator " (and) ". Real INCI
-  strings may use variations (different spacing, "AND" capitalized, etc.)
-  that would silently fail to split.
+## Multi-component ingredients & blends (inci_lookup.py)
+- FIXED: `inci_split()` splits the label on " (and) ", then splits each
+  resolved SMILES on "." so every molecule gets its own summary. Cetearyl
+  Alcohol used to be summed as one 512.9 g/mol molecule with two hydroxyls;
+  it now shows stearyl alcohol (270.5) and cetyl alcohol (242.4), one -OH each.
+- FIXED: single-atom pieces ([Na+], etc.) are dropped before summarizing.
+  Without that, SLS got a bogus extra entry (weight 23, HLB 7) that would
+  also have dragged any blend toward 7. Side effect: the counterion's mass
+  is left out, so molecular weights for salts are for the organic ion only
+  (SLS shows 265.4, not 288.4).
+- FIXED: every summary carries `source_ingredient`, so results stay tied to
+  the INCI name they came from.
+- FIXED: blend ratios. The user supplies `Name: percent` pairs, treated as
+  weight percentages (they don't need to sum to 100). Inside one ingredient,
+  its molecules are collapsed to one HLB and one effective molecular weight
+  (total mass / total moles). Ingredients are then blended by mole fraction.
+  Mole fraction was chosen over the more commonly cited weight-fraction
+  average because molecular weights were already available. The weight-
+  fraction version is a one-line swap if preferred.
+- OPEN: equal split inside one named ingredient. When a name resolves to
+  several molecules (cetearyl alcohol = stearyl + cetyl), PubChem doesn't say
+  in what proportion, and ratios vary by manufacturer. The code assumes equal
+  shares. The same CAS number (67762-27-0) appears on both 50/50 and 30/70
+  products, so the collapsed HLB is an approximation. A user-supplied inner
+  ratio would fix it. NOT building a curated ratio table by hand.
+- OPEN: if any ingredient is unresolved or has no ratio, `blended_hlb` is
+  `None` and `missing` lists it. This is deliberate, so a number is never
+  built from only part of a product. The other summaries are still returned.
+  For Natrineo CR8, the phosphate ester (its main component) has no public
+  structure, so no blended HLB is possible until someone supplies a verified
+  structure.
+- OPEN: manual entry for unresolved ingredients is not built. It needs to
+  save a SMILES with source "manual", and it must overwrite an existing
+  NOT_FOUND row (`inci_name` is the primary key, so a plain insert fails).
+- OPEN: ratio names must match label names (case-insensitive). A typo makes
+  the ingredient show in `missing`. A ratio name that matches nothing in the
+  label is silently ignored. Names containing a colon can't be parsed from
+  the ratio box.
+- OPEN: the splitter only recognizes the exact separator " (and) ". Variations
+  in spacing or capitalization would silently fail to split.
 
 ## INCI-to-SMILES cache (inci_lookup.py / compounds.db)
-- Cache is currently nearly empty — only contains names looked up manually so
-  far. The bulk pre-population step (loading ~15,000-30,000 real INCI names
-  from CosIng, the EU's free official database, via throttled PubChem calls
-  at <5 req/sec) is scoped but NOT built. Until then, effectively every
-  lookup hits PubChem live.
-- Failed lookups are not cached. A name PubChem can't resolve will be
-  re-queried every single time it's requested, forever. Planned fix: store a
-  sentinel value (e.g. "NOT_FOUND") in the smiles column so repeat misses are
-  served from cache, requiring a three-way check (never-checked vs.
-  confirmed-missing vs. real hit) in `inci_to_smiles()`.
-- No pytest coverage for inci_lookup.py at all — the newest and most complex
-  module (SQLite + network calls) is the only untested piece. Needs a design
-  decision first: should tests hit live PubChem (slow, fragile, network-
-  dependent) or only test the SQLite half in isolation?
-- No rate-limit error handling. PubChem allows ~5 requests/second; exceeding
-  it returns HTTP 429 and that individual request would fail. Not a crash
-  risk for the app as a whole, but a batch job without throttling would hit
-  this immediately.
+- Populated in batches from the CosIng ingredient list (~100k reference
+  numbers) by `populate_cache.py`, throttled to about 4 requests per second,
+  skipping names already cached. At last count: 27,128 names processed, 5,807
+  resolved to a structure (~21%). The rest of the file hasn't been run yet.
+- The low resolution rate is expected (a similar published effort got ~25%).
+  Botanical extracts, polymers, and blends have no single structure, so
+  retrying doesn't help.
+- The cache and the CosIng CSV (`backend/local_cache.csv`) are gitignored. A
+  fresh clone starts with an empty cache, and first lookups hit PubChem live.
+- FIXED: failed lookups are cached as "NOT_FOUND", with a three-way check
+  (never tried / confirmed missing / real hit) in `inci_to_smiles()`.
+- OPEN: any PubChem error (busy server, network down) is treated as "not
+  found" for that request. It isn't cached, so it's retried next time, but
+  the user sees "not found" for an ingredient that was merely unreachable.
+  There is no retry or backoff. The batch job just moves on.
+- OPEN: NOT_FOUND entries are permanent until overwritten.
+- OPEN: no pytest coverage for `inci_lookup.py` (cache, PubChem, `inci_split`,
+  `blend_ratio`). Needs a decision: live PubChem calls in tests, or test
+  only the SQLite side against a temporary database. Values worth locking
+  in: `blend_ratio` with 50/50 of (HLB 4, MW 100) and (HLB 16, MW 200) gives
+  HLB 8.0 and MW 133.3, and cetearyl alcohol + SLS at 70/30 gives 12.6.
 
 ## Code structure
-- `pipeline()` and `structure_summary()` each contain their own separate copy
-  of the same classify-then-route-to-griffin-or-davies logic. Not broken, but
-  duplicated — a change to that routing (e.g. adding pH awareness) would need
-  to be made in two files, and it'd be easy to update one and forget the
-  other. Planned fix: extract it into a shared function in hlb.py that both
-  call.
-- `smiles_input()` is a poor name for what is really a classifier function.
-  Renaming it means updating call sites in pipeline.py, main.py,
-  structure_summary.py, and test_classifier.py. Deferred as batch cleanup.
+- The classify-then-pick-Griffin-or-Davies routing now lives in
+  `structure_summary.py` (active) and `v2/pipeline.py` (parked). Consolidate
+  when v2 comes back.
+- `smiles_input()` is a poor name for a classifier. Renaming it to
+  `classify` touches `structure_summary.py`, `tests/test_classifier.py`, and
+  `v2/pipeline.py`. Deferred.
+- File paths such as `backend/compounds.db` and `backend/davies_test_groups.json`
+  are relative to the project root, so the server, tests, and scripts must
+  be run from there.
 
-## Reference data (oil_hlb.json, surfactant_hlb.json)
-- UPDATE: told the underlying data from this source was poorly compiled.
-  Plan changed accordingly — compute-from-structure (griffin_hlb/davies_hlb)
-  is now the primary path; these JSONs are a fallback and validation check
-  only, not the main lookup. Not being worked on right now.
-- Sourced from hlbcalc.com/materials (a compiled secondary source), not
-  verified against a physical/primary ICI Atlas booklet directly.
-- Naming is inconsistent with real INCI convention: many botanical oils have
-  Latin/common name order reversed (e.g. "Argan (Argania Spinosa) Kernel Oil"
-  vs. correct INCI "Argania Spinosa (Argan) Kernel Oil"). A few names are
-  plain common names with no INCI relationship at all (e.g. "Beeswax" should
-  be "Cera Alba"). A handful of non-cosmetic solvents (kerosene, benzene,
-  toluene, etc.) are included and should probably be filtered out or flagged.
-- These files are not yet reliable as a direct INCI-keyed lookup — reconciling
-  names against the real INCI dictionary is still an open task.
+## v2 (parked): oil compatibility score (backend/v2/)
+- `score.py`, `pipeline.py`, `oil_hlb.json`, and `surfactant_hlb.json` live in
+  `backend/v2/`. The `/score` and `/hlb` endpoints were removed. Tests
+  `test_hlb.py` (hlb_gap) and `test_pipeline.py` still run against v2.
+- This is the surfactant-vs-oil compatibility score. It stays parked until
+  formulation-level work begins.
+- Scoring formula: `F_CPP`, `F_elasticity`, `F_Hansen` (or `exp(-kR_a)`),
+  `F_φ`, `F_DLVO`, and `F_process` are all stubbed at `1.0`. For each, we
+  need to find out how much it matters, where real input data would come
+  from, and how a user would provide it.
+- `α = 0.0604` and `β = 2.098` were least-squares fit to the board's discrete
+  HLB-gap→score table, not taken from literature. Needs recalibration
+  against real formulation data.
+- Reference data comes from hlbcalc.com/materials, a compiled secondary
+  source that was not verified against the primary ICI Atlas booklet, and it
+  was reported to be poorly compiled. Naming doesn't follow INCI convention
+  (botanicals with Latin/common order reversed, "Beeswax" instead of "Cera
+  Alba"), and a few non-cosmetic solvents are included. Not reliable as an
+  INCI-keyed lookup without reconciliation.
+- Croda internal data integration for required HLB is blocked until post-MVP
+  data access is granted. Plan: an offline batch job, not a live per-request
+  lookup.
 
 ## pH / pKa awareness (not started)
-- RDKit has no built-in pKa calculation — unlike molecular weight or
-  substructure matching, pKa isn't derivable from structure alone; it
-  requires either real experimental data, a quantum-chemistry calculation
-  (e.g. MOPAC), or a dedicated ML model (e.g. MolGpKa), none of which are
-  part of RDKit itself.
-- Classifier currently has no concept of pH at all — it only looks at the
-  static formal charge in the input SMILES (see classifier.py limitation
-  above). A more realistic classifier would take formulation pH as a second
-  input, compare it to the molecule's pKa, and route to davies/griffin
-  based on the ionization state at that pH — not the as-written SMILES.
-- Practical path forward, consistent with how other unknown structural
-  properties were handled (required-HLB, Davies group values): a small
-  static reference table of pKa values for common ionizable groups
-  (carboxylic acids ~4-5, sulfate esters ~strongly acidic/always ionized,
-  amines ~9-10), rather than computing pKa live. Bigger scope than a single
-  SMARTS fix — treat as its own future module, not a quick patch.
+- RDKit has no built-in pKa calculation. pKa isn't derivable from structure
+  alone. It needs experimental data, a quantum-chemistry calculation (e.g.
+  MOPAC), or a dedicated ML model (e.g. MolGpKa).
+- The classifier has no concept of pH. A more realistic version would take
+  formulation pH as an input, compare it to the molecule's pKa, and route to
+  davies/griffin based on the ionization state at that pH, not the as-written
+  SMILES.
+- Practical path: a small static reference table of pKa values for common
+  ionizable groups (carboxylic acids ~4-5, sulfate esters always ionized,
+  amines ~9-10) rather than computing pKa live. A separate future module,
+  not a quick patch.
 
-## Required-HLB-of-oil (tier 3)
-- Croda internal data integration is blocked until post-MVP data access is
-  granted. Plan: offline batch job, not a live per-request lookup.
+## Predictive modeling (future phase)
+- Goal: given a client's emollient and its properties, rank candidate
+  emulsifiers and give a probability of success.
+- The blocker is labeled data. One search found no public dataset of a few
+  thousand cosmetic emulsion formulations with stability outcomes. The
+  closest are small pharmaceutical or industrial sets, and a nutrition-
+  emulsion meta-analysis (~1,500 samples from 19 studies) whose features
+  don't transfer.
+- Possible sources: supplements of screening-style papers (they record
+  failures; ~13% of the nutrition meta-analysis was unstable), patents
+  (examples skew toward successes), and our own lab data.
+- Risks: inconsistent definitions of "stable" across sources, success bias,
+  and the fact that only ~20-35% of ingredient names resolve to structures
+  (rows will be lost). Calibrated probabilities are unrealistic on small,
+  mixed data. Rankings are the realistic output.
+- First step is a go/no-go check: define the stability label and row format,
+  then count usable labeled rows after structure resolution. The v2 score
+  stays as the baseline to beat. `ROADMAP.md` is not written yet.
