@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import date
 
+from rdkit import Chem
 import pubchempy as pcp
 
 from backend.structure_summary import structure_summary
@@ -55,16 +56,27 @@ def inci_to_smiles(inci_name):
 
 
 # split a multi-part INCI name on "(and)" and summarize every structure in it
-def inci_split(inci_name):
+def inci_split(inci_name, ratios):
     fragments = []
+
+    ratios_lower = {}
+    for name, percent in ratios.items():
+        ratios_lower[name.lower()] = percent
+
     split = inci_name.split(' (and) ')
     for inci in split:
         smiles = inci_to_smiles(inci)
         if smiles is None:
             fragments.append({"name": inci, "status": "not found"})
         else:
-            smiles_fragments = smiles.split(".")
-            for fragment in smiles_fragments:
+            # keep only real molecules, dropping lone ions like [Na+]
+            molecules = []
+            for piece in smiles.split("."):
+                piece_mol = Chem.MolFromSmiles(piece)
+                if piece_mol is not None and piece_mol.GetNumHeavyAtoms() > 1:
+                    molecules.append(piece)
+
+            for fragment in molecules:
                 summary = structure_summary(fragment)
                 summary["source_ingredient"] = inci
                 fragments.append(summary)
@@ -83,10 +95,7 @@ def blend_ratio(components):
         moles = component['ratio'] / component['molecular weight']
         mole_fraction = moles / total_moles
         blended_hlb += mole_fraction * component['hlb']
-
     return blended_hlb
-
-
 
 
 
