@@ -1,11 +1,12 @@
 import re
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.inci_lookup import inci_split
 
 app = FastAPI()
-
+app.add_middleware(CORSMiddleware, allow_origins = ["http://localhost:5173"], allow_methods = ["GET"])
 
 @app.get("/summary")
 def get_summary(inci_name: str, ratios: str = ""):
