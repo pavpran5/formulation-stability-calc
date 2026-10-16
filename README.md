@@ -1,42 +1,45 @@
-# formulation stability calculation
-Given an INCI name of a compound used in cosmetics formulation, this program dervies the SMILES string, identify SMARTS substructures (primarily functional groups) to provide the user with:
-    - Functional Groups
-    - Molecular Weight
-    - ∑ Weight of Functional Groups
-    - % Polar Mass
-    - HLB score
-    
-HLB (Hydrophilic - Lipophilic Balance) is a measure of any emulsifer's preference to an oil or water emulsion. Furthermore, it helps describe the suitability of the emulsifier/surfactant for a given emulsion.
-
 # Running locally
 
-Developed on Python 3.14. Run every command below from the project root.
+Install Python 3.14 and Node.js (the current LTS works). Run the commands from the project root unless stated otherwise.
 
 1. Clone the repo: `git clone https://github.com/pavpran5/formulation-stability-calc.git`
-2. Go into it: `cd formulation-stability-calc`
-3. Create a virtual environment: `python3 -m venv venv`
-4. Activate it: `source venv/bin/activate` (Mac/Linux) or `venv\Scripts\activate` (Windows)
-5. Install dependencies: `pip install -r requirements.txt`
-6. Create the local lookup database (one time): `python3 backend/setup_db.py`
-7. Start the server: `uvicorn backend.main:app --reload`
-8. Open http://127.0.0.1:8000/docs in your browser
-9. Expand `/summary`, click **Try it out**, fill in the two boxes, and click **Execute**
+2. Access `cd formulation-stability-calc`
+3. Create venv: `python3 -m venv venv`
+4. Activate:  `source venv/bin/activate` (Mac/Linux) or `venv\Scripts\activate` (Windows)
+5. Install backend dependencies: `pip install -r requirements.txt`
+6. Create local lookup database: `python3 backend/setup_db.py`
+7. Install frontend dependencies: `cd frontend`, then `npm install`, then `cd ..`
 
-## Using `/summary`
+## Start it
 
-- **inci_name:** one ingredient, or several joined with ` (and) `
-- **ratios:** leave empty for a single ingredient. For a blend, give each ingredient's percentage as `Name: percent`, separated by commas. The names must match the ones in `inci_name`.
+Requires two terminals 
+
+**Terminal 1, the backend** (from the project root, with the virtual environment active):
+
+`uvicorn backend.main:app --reload`
+
+**Terminal 2, the frontend:**
+
+`cd frontend`, then `npm run dev`
+
+Open **http://localhost:5173/** in your browser
+
+## Using the page
+
+- **INCI name:** one ingredient, or several joined with ` (and) `.
+- **Ratios:** leave empty for a single ingredient. For a blend, give each ingredient's percentage as `Name: percent`, separated by commas. The names must match the ones in the INCI name.
 
 Example blend:
 
-- inci_name: `Cetearyl Alcohol (and) sodium lauryl sulfate`
-- ratios: `Cetearyl Alcohol: 70, sodium lauryl sulfate: 30`
+- INCI name: `Cetearyl Alcohol (and) sodium lauryl sulfate`
+- Ratios: `Cetearyl Alcohol: 70, sodium lauryl sulfate: 30`
 
-The response has a summary for each structure, one `blended_hlb` (about 12.6 for this example), and a `missing` list. If any ingredient can't be resolved or has no ratio, `blended_hlb` is `null` and `missing` says which one.
+The page shows the blended HLB and, for every ingredient, a table with its molecular weight, functional groups, group weight, polar mass and HLB. If an ingredient can't be found or has no ratio, the blended HLB reads "Not available" and the page says which ingredient is the problem.
 
 ## Notes
 
-- Ingredient names are looked up on PubChem the first time and saved locally, so an internet connection is needed and first lookups are slower. The local database isn't in the repo, so everyone starts with an empty one.
+- Ingredient names are looked up on PubChem the first time and then saved locally, so you need an internet connection and first lookups are slower. The local database isn't in the repo, so everyone starts with an empty one.
 - On a Mac with a python.org install of Python, a certificate error on the first lookup is fixed by running `Install Certificates.command` from the `Applications/Python 3.14` folder.
+- `frontend/src/MoleculeScene.jsx` is the 3D molecule scene. It isn't used by the page yet.
 - Run the tests with `python3 -m pytest`.
-- Known gaps are listed in `LIMITATIONS.md`.
+- Refer to `LIMITATIONS.md` for current gaps.
