@@ -3,11 +3,11 @@
 Running list of simplifications, gaps, and unresolved questions.
 Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 
-**Current scope:** one endpoint, `GET /summary`. It takes an INCI label (one ingredient, or several joined with " (and) ") plus `Name: percent` ratios, and returns a structure summary for every structure, one blended HLB, and a list of anything that blocked the blend. The oil-compatibility score is parked in `backend/v2/`.
+**Current scope:** one endpoint, `GET /summary`. It takes an INCI label (one ingredient, or several joined with " (and) ") plus `Name: percent` ratios, and returns a structure summary for every structure, one blended HLB, and a list of anything that blocked the blend. A React page in `frontend/` calls it. The oil-compatibility score is parked in `backend/v2/`.
 
 ## Output scope
 - OPEN: an HLB is computed for any ingredient that resolves to a structure, whether or not it is an emulsifier. Aspirin gets an "HLB Score", but the number only means something for surfactants and emulsifiers. Plan: add a short caveat or label to the output. A real check against a list of known emulsifiers would need data work.
-- MINOR: "not found" entries use the key `name`, while summaries use `source_ingredient`. Align them eventually so a consumer only checks one key.
+- MINOR: "not found" entries use the key `name`, while summaries use `source_ingredient`. Align them eventually so a consumer only checks one key. The page works around it with `item.source_ingredient ?? item.name`.
 - MINOR: summary values are rounded for display (HLB to 1 decimal), and the blend uses those rounded HLBs. The effect is at most 0.05 per ingredient.
 
 ## Classifier (classifier.py)
@@ -123,11 +123,13 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   the user sees "not found" for an ingredient that was merely unreachable.
   There is no retry or backoff. The batch job just moves on.
 - OPEN: NOT_FOUND entries are permanent until overwritten.
-- OPEN: no pytest coverage for `inci_lookup.py` (cache, PubChem, `inci_split`,
-  `blend_ratio`). Needs a decision: live PubChem calls in tests, or test
-  only the SQLite side against a temporary database. Values worth locking
-  in: `blend_ratio` with 50/50 of (HLB 4, MW 100) and (HLB 16, MW 200) gives
-  HLB 8.0 and MW 133.3, and cetearyl alcohol + SLS at 70/30 gives 12.6.
+- PARTIAL: the blend code is tested in `tests/test_inci_lookup.py` (8 tests;
+  21 in the whole suite). Those tests swap the name-to-structure lookup for a
+  small fake table, so they run offline and never touch the cache or PubChem.
+  Still untested: `cache_lookup`, `save_to_cache`, `pubchem_lookup`, and the
+  NOT_FOUND logic in `inci_to_smiles()`. Covering them needs a decision: live
+  PubChem calls in tests, or only the SQLite side against a temporary
+  database.
 
 ## Code structure
 - The classify-then-pick-Griffin-or-Davies routing now lives in
@@ -139,6 +141,28 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 - File paths such as `backend/compounds.db` and `backend/davies_test_groups.json`
   are relative to the project root, so the server, tests, and scripts must
   be run from there.
+
+## Frontend (frontend/)
+- The page needs both servers running: the backend on port 8000 and
+  `npm run dev` on port 5173. The API address (`http://127.0.0.1:8000`) is
+  hardcoded in `App.jsx`.
+- The backend's CORS setting allows only `http://localhost:5173` and GET. The
+  page must be opened at `localhost`, not `127.0.0.1`. If Vite moves to
+  another port because 5173 is taken, the requests are blocked, and the page
+  shows the same "couldn't reach the calculator" message it shows when the
+  backend is down. Any deployed address needs adding to that list.
+- The ratios text is parsed in two places. The backend regex does the real
+  work. `parseRatios` in `App.jsx` only drives the "70% of the blend" labels.
+  If the two patterns drift apart, the labels could disagree with the
+  calculation.
+- The page loads Hanken Grotesk from Google Fonts. Offline it falls back to
+  the system font. Results are shown to 1 decimal.
+- No frontend tests, no retry on a failed request, and only dev servers. There
+  is no production build or hosting.
+- PARKED: `frontend/src/MoleculeScene.jsx` renders cholesterol in 3D (28 atoms,
+  31 bonds, from RDKit coordinates in `frontend/src/data/cholesterol.json`,
+  generated once, so static). The page doesn't use it. Rotation, element
+  colors, and the zoom transitions between screens aren't built.
 
 ## v2 (parked): oil compatibility score (backend/v2/)
 - `score.py`, `pipeline.py`, `oil_hlb.json`, and `surfactant_hlb.json` live in
