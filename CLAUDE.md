@@ -34,8 +34,8 @@ Run everything from the project root, with `source venv/bin/activate` first.
 - Run `python3 -m pytest` before saying a task is done, and show the result. New behavior gets a test.
 - Tests never call PubChem or any live API, and never touch `backend/compounds.db`. Use a fake lookup, as `tests/test_inci_lookup.py` does.
 - Never delete, overwrite or migrate `backend/compounds.db` or `backend/local_cache.csv`. They are gitignored and cost hours of API calls to rebuild. Back up before any schema change.
-- Every cached structure keeps a `source` tag (`pubchem`, `manual`, and so on). A new data source gets its own tag so its rows can be removed for licensing reasons. CAS Common Chemistry data is CC BY-NC (non-commercial), so ask before storing any of it.
-- Respect PubChem's request limits: keep the throttle in `populate_cache.py` and catch API errors.
+- Every cached structure keeps a `source` tag (`pubchem`, `manual`, and so on). A new data source gets its own tag so its rows can be removed for licensing reasons. CAS Common Chemistry data is CC BY-NC (non-commercial), so ask before storing any of it. Failed lookups are stored with source `NA` and smiles `NOT_FOUND`. They are not a data source, so ignore them in any licensing cleanup.
+- Respect PubChem's request limits. The 0.25s throttle is in `populate_cache.py`, which stops after `TEST_LIMIT = 10000` new names per run. API errors are caught in `pubchem_lookup` in `inci_lookup.py`. Keep both.
 - Do not run `git commit` or `git push`. List the files changed and suggest a commit message.
 - Never commit `.db` files, the CosIng CSV, or `node_modules`.
 
