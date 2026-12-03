@@ -2,8 +2,8 @@
 import csv
 import time
 
-# import INCI lookup and INCI to SMILES converter
-from backend.inci_lookup import cache_lookup, inci_to_smiles
+# import INCI lookup and PubChem lookup
+from backend.inci_lookup import cache_lookup, pubchem_lookup
 
 # set test limit for CSV lines
 TEST_LIMIT = 10000
@@ -18,7 +18,7 @@ with open("backend/local_cache.csv") as f:
         name = row["inci_name"]
         if cache_lookup(name) is not None:
             continue
-        result = inci_to_smiles(name)
+        result = pubchem_lookup(name, record_not_found=True)
         print(count, name, "->", result)
         time.sleep(0.25)
         count += 1

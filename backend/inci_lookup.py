@@ -4,14 +4,17 @@ from datetime import date
 import pubchempy as pcp
 from rdkit import Chem
 
+from backend.names import clean_name, normalize_name
 from backend.structure_summary import structure_summary
 
+# the cache file; tests point this at a temporary database instead
+DB_PATH = "backend/compounds.db"
 
 # look up an INCI name in the local cache
 def cache_lookup(inci_name):
-    conn = sqlite3.connect("backend/compounds.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    cursor.execute("SELECT smiles FROM compounds WHERE inci_name = ?", (inci_name,))
+    cursor.execute("SELECT smiles FROM compounds WHERE name_key = ?", (normalize_name(inci_name),))
     result = cursor.fetchone()
     if result is None:
         return None
@@ -19,25 +22,55 @@ def cache_lookup(inci_name):
 
 
 # store a lookup result (a real SMILES, or "NOT_FOUND") in the local cache
+# OR IGNORE: if the name is already there, keep the existing row
 def save_to_cache(inci_name, smiles, source):
-    conn = sqlite3.connect("backend/compounds.db")
+    if smiles is None or smiles.strip() == "":
+        raise ValueError(f"no SMILES to save for {inci_name!r}")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
-        "INSERT INTO compounds (inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?)",
-        (inci_name, smiles, source, str(date.today())),
+        "INSERT OR IGNORE INTO compounds (name_key, inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?, ?)",
+        (normalize_name(inci_name), clean_name(inci_name), smiles, source, str(date.today())),
     )
     conn.commit()
 
 
-# ask PubChem, and remember the answer either way
-def pubchem_lookup(inci_name):
+# remember a typed name that PubChem did not know (count goes up on repeats)
+def record_miss(inci_name):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO lookup_misses (name_key, typed_text, first_seen) VALUES (?, ?, ?) "
+        "ON CONFLICT(name_key) DO UPDATE SET count = count + 1",
+        (normalize_name(inci_name), inci_name, str(date.today())),
+    )
+    conn.commit()
+
+
+# True if this typed name already missed before; also counts the repeat
+def known_miss(inci_name):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("UPDATE lookup_misses SET count = count + 1 WHERE name_key = ?", (normalize_name(inci_name),))
+    conn.commit()
+    return cursor.rowcount > 0
+
+
+# ask PubChem and remember the answer
+# record_not_found=True (populate_cache, real CosIng names): a miss is stored in compounds as NOT_FOUND
+# record_not_found=False (typed names): a miss goes to lookup_misses, so typos stay out of compounds
+def pubchem_lookup(inci_name, record_not_found=False):
     try:
         compound = pcp.get_compounds(inci_name, 'name')
     except Exception:
         return None
 
-    if len(compound) == 0:
-        save_to_cache(inci_name, "NOT_FOUND", "NA")
+    # a record with no SMILES is a miss too (compound.smiles can be None)
+    if len(compound) == 0 or not (compound[0].smiles or "").strip():
+        if record_not_found:
+            save_to_cache(inci_name, "NOT_FOUND", "NA")
+        else:
+            record_miss(inci_name)
         return None
 
     smiles = compound[0].smiles
@@ -51,6 +84,8 @@ def inci_to_smiles(inci_name):
     if smiles == "NOT_FOUND":
         return None
     if smiles is None:
+        if known_miss(inci_name):
+            return None
         return pubchem_lookup(inci_name)
     return smiles
 

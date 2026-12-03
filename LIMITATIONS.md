@@ -116,20 +116,29 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   retrying doesn't help.
 - The cache and the CosIng CSV (`backend/local_cache.csv`) are gitignored. A
   fresh clone starts with an empty cache, and first lookups hit PubChem live.
-- FIXED: failed lookups are cached as "NOT_FOUND", with a three-way check
-  (never tried / confirmed missing / real hit) in `inci_to_smiles()`.
+- FIXED: failed lookups are cached, with a three-way check (never tried /
+  confirmed missing / real hit) in `inci_to_smiles()`. CosIng names that fail
+  are stored in `compounds` as "NOT_FOUND"; typed names that fail go to
+  `lookup_misses`. Names are matched by `normalize_name`, so case and spacing
+  no longer matter.
 - OPEN: any PubChem error (busy server, network down) is treated as "not
   found" for that request. It isn't cached, so it's retried next time, but
   the user sees "not found" for an ingredient that was merely unreachable.
   There is no retry or backoff. The batch job just moves on.
-- OPEN: NOT_FOUND entries are permanent until overwritten.
-- PARTIAL: the blend code is tested in `tests/test_inci_lookup.py` (8 tests;
-  21 in the whole suite). Those tests swap the name-to-structure lookup for a
-  small fake table, so they run offline and never touch the cache or PubChem.
-  Still untested: `cache_lookup`, `save_to_cache`, `pubchem_lookup`, and the
-  NOT_FOUND logic in `inci_to_smiles()`. Covering them needs a decision: live
-  PubChem calls in tests, or only the SQLite side against a temporary
-  database.
+- OPEN: NOT_FOUND entries (and `lookup_misses` rows) are permanent until removed by hand. Saves use INSERT OR IGNORE, so nothing overwrites them.
+- FIXED: the blend code is tested in `tests/test_inci_lookup.py` (8 tests;
+  45 in the whole suite). Those tests swap the name-to-structure lookup for a
+  small fake table. The cache and PubChem code (`cache_lookup`,
+  `save_to_cache`, `pubchem_lookup`, the NOT_FOUND and `lookup_misses` logic)
+  is tested in `tests/test_cache.py` against a temporary database and a fake
+  PubChem, so no test touches `backend/compounds.db` or the network.
+- OPEN: `inci_split` matches ratio names with `.lower()`, not `normalize_name`.
+  A name typed with a double space or a non-breaking space finds its cache row
+  but can still be reported "missing" against its ratio.
+- OPEN: the " (and) " split in `inci_split` is exact (see Splitter above).
+- OPEN: `lookup_misses` has no size cap and is never cleaned up.
+- OPEN: `compounds_old` (the pre-migration table) should be dropped once the
+  migration has been in use for a while.
 
 ## Code structure
 - The classify-then-pick-Griffin-or-Davies routing now lives in
