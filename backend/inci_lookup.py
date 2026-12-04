@@ -4,6 +4,7 @@ from datetime import date
 import pubchempy as pcp
 from rdkit import Chem
 
+from backend.cas import cas_to_smiles
 from backend.names import clean_name, normalize_name
 from backend.structure_summary import structure_summary
 
@@ -111,66 +112,88 @@ def blend_ratio(components):
     return {"hlb": blended_hlb, "molecular weight": effective_mw}
 
 
-# split a multi-part INCI name on "(and)", summarize every structure in it,
-# and blend the ingredients using the user's ratios
-def inci_split(inci_name, ratios):
-    ratios_lower = {}
-    for name, percent in ratios.items():
-        ratios_lower[name.lower()] = percent
+# one ingredient: look up its structure, summarize every molecule in it, and
+# collapse them (equal shares) into one HLB and one molecular weight.
+# returns (summaries, collapsed); collapsed is None if nothing resolved
+def summarize_ingredient(entry):
+    if entry.type == "inci":
+        smiles = inci_to_smiles(entry.value)
+    else:
+        smiles = cas_to_smiles(entry.value)
 
-    split = inci_name.split(' (and) ')
+    # keep only real molecules, dropping lone ions like [Na+]
+    molecules = []
+    if smiles is not None:
+        for piece in smiles.split("."):
+            piece_mol = Chem.MolFromSmiles(piece)
+            if piece_mol is not None and piece_mol.GetNumHeavyAtoms() > 1:
+                molecules.append(piece)
 
-    # a single ingredient needs no ratio
-    if len(split) == 1 and len(ratios_lower) == 0:
-        ratios_lower[split[0].lower()] = 100
+    if len(molecules) == 0:
+        return [{"name": entry.value, "status": "not found"}], None
 
+    # one component per molecule, sharing the ingredient equally
     summaries = []
+    components = []
+    for fragment in molecules:
+        summary = structure_summary(fragment)
+        summary["source_ingredient"] = entry.value
+        summaries.append(summary)
+        components.append({
+            "hlb": summary["HLB Score:"],
+            "molecular weight": summary["Molecular Weight:"],
+            "ratio": 100 / len(molecules)
+        })
+    return summaries, blend_ratio(components)
+
+
+# summarize every ingredient (validated schemas.Ingredient objects) and blend
+# them by their blend weights. blended_hlb is None if anything is unresolved
+# or (with two or more ingredients) has no blend; the rest is still returned
+def blend_entries(entries):
+    summaries = []
+    ingredients = []
     ingredient_components = []
     missing = []
+    missing_blend = []
 
-    for inci in split:
-        smiles = inci_to_smiles(inci)
+    for entry in entries:
+        # a lone ingredient with no blend counts as 100
+        blend = entry.blend
+        if blend is None and len(entries) == 1:
+            blend = 100
 
-        # keep only real molecules, dropping lone ions like [Na+]
-        molecules = []
-        if smiles is not None:
-            for piece in smiles.split("."):
-                piece_mol = Chem.MolFromSmiles(piece)
-                if piece_mol is not None and piece_mol.GetNumHeavyAtoms() > 1:
-                    molecules.append(piece)
+        entry_summaries, collapsed = summarize_ingredient(entry)
+        summaries.extend(entry_summaries)
 
-        if len(molecules) == 0:
-            summaries.append({"name": inci, "status": "not found"})
-            missing.append(inci)
-            continue
-
-        # one component per molecule, sharing the ingredient equally
-        components = []
-        for fragment in molecules:
-            summary = structure_summary(fragment)
-            summary["source_ingredient"] = inci
-            summaries.append(summary)
-            components.append({
-                "hlb": summary["HLB Score:"],
-                "molecular weight": summary["Molecular Weight:"],
-                "ratio": 100 / len(molecules)
+        if collapsed is None:
+            missing.append(entry.value)
+        if blend is None:
+            missing_blend.append(entry.value)
+        if collapsed is not None and blend is not None:
+            ingredient_components.append({
+                "hlb": collapsed["hlb"],
+                "molecular weight": collapsed["molecular weight"],
+                "ratio": blend
             })
 
-        if inci.lower() not in ratios_lower:
-            missing.append(inci)
-            continue
-
-        # collapse the ingredient's molecules into one HLB and one molecular weight
-        collapsed = blend_ratio(components)
-        ingredient_components.append({
-            "hlb": collapsed["hlb"],
-            "molecular weight": collapsed["molecular weight"],
-            "ratio": ratios_lower[inci.lower()]
+        ingredients.append({
+            "value": entry.value,
+            "type": entry.type,
+            "status": "not_found" if collapsed is None else "resolved",
+            "hlb": None if collapsed is None else round(collapsed["hlb"], 1),
+            "molecular_weight": None if collapsed is None else round(collapsed["molecular weight"], 3),
+            "blend": blend,
         })
 
-    # no blended number if any ingredient is unresolved or has no ratio
     blended_hlb = None
-    if len(missing) == 0:
+    if len(missing) == 0 and len(missing_blend) == 0:
         blended_hlb = round(blend_ratio(ingredient_components)["hlb"], 1)
 
-    return {"components": summaries, "blended_hlb": blended_hlb, "missing": missing}
+    return {
+        "components": summaries,
+        "ingredients": ingredients,
+        "blended_hlb": blended_hlb,
+        "missing": missing,
+        "missing_blend": missing_blend,
+    }

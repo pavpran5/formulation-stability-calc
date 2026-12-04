@@ -4,8 +4,10 @@ Computes HLB (hydrophilic-lipophilic balance) for cosmetic emulsifiers from thei
 
 ## Layout
 - `backend/` is the MVP:
-  - `main.py`: the only endpoint, `GET /summary`
-  - `inci_lookup.py`: INCI name to SMILES (SQLite cache first, then PubChem), `inci_split`, `blend_ratio`
+  - `main.py`: the only endpoint, `POST /summary` (JSON list of ingredients; `GET` is gone)
+  - `schemas.py`: Pydantic request models; every input rule lives here and fails as a 422
+  - `cas.py`: CAS format and check-digit validation; `cas_to_smiles` is a placeholder that returns None
+  - `inci_lookup.py`: INCI name to SMILES (SQLite cache first, then PubChem), `blend_entries`, `blend_ratio`
   - `structure_summary.py`, `hlb.py` (Griffin and Davies), `classifier.py`, `descriptors.py`
   - `davies_test_groups.json`: the functional-group table
   - `names.py`: `normalize_name` (the cache key) and `clean_name` (display name)
@@ -16,7 +18,7 @@ Computes HLB (hydrophilic-lipophilic balance) for cosmetic emulsifiers from thei
 
 ## Commands
 Run everything from the project root, with `source venv/bin/activate` first.
-- Tests: `python3 -m pytest` (currently 45 pass)
+- Tests: `python3 -m pytest` (currently 102 pass)
 - Backend: `uvicorn backend.main:app --reload`
 - Frontend: `cd frontend && npm run dev`, then open http://localhost:5173. Use `localhost`, not `127.0.0.1`, because CORS allows only that origin.
 - Fill the cache: `python3 -m backend.populate_cache` (long-running, reads `backend/local_cache.csv`)
@@ -24,7 +26,7 @@ Run everything from the project root, with `source venv/bin/activate` first.
 
 ## How it works (not obvious from the code)
 - `classifier.py` routes by formal charge: charged goes to Davies, neutral goes to Griffin.
-- `inci_split(inci_name, ratios)` splits the label on " (and) ", splits each SMILES on ".", drops single-atom pieces such as [Na+], summarizes each molecule, and returns `{"components", "blended_hlb", "missing"}`. `blended_hlb` is None if any ingredient is unresolved or has no ratio.
+- `blend_entries(entries)` takes the validated ingredients. For each, `summarize_ingredient` splits the SMILES on ".", drops single-atom pieces such as [Na+], and summarizes each molecule. It returns `{"components", "ingredients", "blended_hlb", "missing", "missing_blend"}`. `missing` is unresolved ingredients; `missing_blend` is ingredients with no blend (only when there are two or more; a lone ingredient counts as 100). `blended_hlb` is None if either list is non-empty; per-ingredient results are still returned.
 - Several molecules inside one ingredient get an equal split. Ingredients are then blended by mole fraction.
 - Summary keys have trailing colons, for example `"Molecular Weight:"` and `"HLB Score:"`.
 - The lipophilic-tail SMARTS pattern lives in two places: `lipoW` in `descriptors.py` and `ch2_ch3_tail` in `davies_test_groups.json`. Change both together.

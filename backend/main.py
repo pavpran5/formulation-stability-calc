@@ -1,21 +1,33 @@
-import re
+import math
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-from backend.inci_lookup import inci_split
+from backend.inci_lookup import blend_entries
+from backend.schemas import SummaryRequest
 
 app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins = ["http://localhost:5173"], allow_methods = ["GET"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
-@app.get("/summary")
-def get_summary(inci_name: str, ratios: str = ""):
-    # turn "Cetearyl Alcohol: 70, sodium lauryl sulfate: 30" into a dictionary
-    ratios_dict = {}
-    for name, percent in re.findall(r"\s*([^:]+?)\s*:\s*(\d+(?:\.\d+)?)\s*%?\s*(?:,|$)", ratios):
-        ratios_dict[name] = float(percent)
 
-    if ratios.strip() != "" and len(ratios_dict) == 0:
-        raise HTTPException(status_code=400, detail="Ratios should look like: Name: 70, Other Name: 30")
+# FastAPI's default 422 handler, with one difference: a NaN or Infinity in the
+# rejected input is echoed back as text ("nan", "inf"). JSON cannot hold those
+# numbers, so without this the default handler crashes and the user gets a 500.
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    finite_or_text = {float: lambda x: x if math.isfinite(x) else str(x)}
+    return JSONResponse(status_code=422, content={"detail": jsonable_encoder(exc.errors(), custom_encoder=finite_or_text)})
 
-    return inci_split(inci_name, ratios_dict)
+
+# the body is checked by SummaryRequest; a rule violation becomes a 422 before this runs
+@app.post("/summary")
+def post_summary(request: SummaryRequest):
+    return blend_entries(request.ingredients)

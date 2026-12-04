@@ -1,7 +1,8 @@
 import pytest
 
 from backend import inci_lookup
-from backend.inci_lookup import blend_ratio, inci_split
+from backend.inci_lookup import blend_entries, blend_ratio
+from backend.schemas import Ingredient
 
 # fake lookup table, so these tests never touch the cache or PubChem
 SMILES = {
@@ -13,6 +14,11 @@ SMILES = {
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     monkeypatch.setattr(inci_lookup, "inci_to_smiles", lambda name: SMILES.get(name.lower()))
+
+
+# a validated ingredient, as the endpoint would pass it
+def ing(value, blend=None, type="inci"):
+    return Ingredient(type=type, value=value, blend=blend)
 
 
 # blend_ratio: the math, on its own
@@ -40,44 +46,97 @@ def test_blend_ratio_single_component_returns_itself():
     assert round(result['molecular weight'], 1) == 250.0
 
 
-# inci_split: splitting, filtering, blending
+# blend_entries: filtering, collapsing, blending
 def test_single_ingredient_with_two_molecules():
-    result = inci_split("Cetearyl Alcohol", {})
+    result = blend_entries([ing("Cetearyl Alcohol")])
     assert len(result['components']) == 2
     assert result['blended_hlb'] == 1.4
     assert result['missing'] == []
 
 
 def test_counterion_is_dropped():
-    result = inci_split("sodium lauryl sulfate", {})
+    result = blend_entries([ing("sodium lauryl sulfate")])
     assert len(result['components']) == 1
     assert result['components'][0]['source_ingredient'] == "sodium lauryl sulfate"
     assert result['components'][0]['Molecular Weight:'] == 265.395
 
 
 def test_two_ingredient_blend():
-    result = inci_split(
-        "Cetearyl Alcohol (and) sodium lauryl sulfate",
-        {"Cetearyl Alcohol": 70, "sodium lauryl sulfate": 30},
-    )
+    result = blend_entries([ing("Cetearyl Alcohol", 70), ing("sodium lauryl sulfate", 30)])
     assert result['blended_hlb'] == 12.6
     assert result['missing'] == []
 
 
 def test_unresolved_ingredient_blocks_the_blend():
-    result = inci_split(
-        "Cetearyl Alcohol (and) mystery ingredient",
-        {"Cetearyl Alcohol": 80, "mystery ingredient": 20},
-    )
+    result = blend_entries([ing("Cetearyl Alcohol", 80), ing("mystery ingredient", 20)])
     assert result['blended_hlb'] is None
     assert result['missing'] == ["mystery ingredient"]
     assert {'name': 'mystery ingredient', 'status': 'not found'} in result['components']
 
 
-def test_ingredient_without_a_ratio_blocks_the_blend():
-    result = inci_split(
-        "Cetearyl Alcohol (and) sodium lauryl sulfate",
-        {"Cetearyl Alcohol": 100},
-    )
+def test_ingredient_without_a_blend_blocks_the_blend():
+    result = blend_entries([ing("Cetearyl Alcohol", 100), ing("sodium lauryl sulfate")])
     assert result['blended_hlb'] is None
-    assert result['missing'] == ["sodium lauryl sulfate"]
+    assert result['missing_blend'] == ["sodium lauryl sulfate"]
+    assert result['missing'] == []
+
+
+# new behavior: per-ingredient results and missing_blend
+def test_single_ingredient_without_a_blend_counts_as_100():
+    result = blend_entries([ing("Cetearyl Alcohol")])
+    [only] = result['ingredients']
+    assert only['blend'] == 100
+    assert only['status'] == "resolved"
+    assert only['hlb'] == result['blended_hlb'] == 1.4
+    assert result['missing_blend'] == []
+
+
+def test_two_resolved_no_blends():
+    result = blend_entries([ing("Cetearyl Alcohol"), ing("sodium lauryl sulfate")])
+    assert [i['hlb'] for i in result['ingredients']] == [1.4, 40.0]
+    assert [i['blend'] for i in result['ingredients']] == [None, None]
+    assert result['missing_blend'] == ["Cetearyl Alcohol", "sodium lauryl sulfate"]
+    assert result['missing'] == []
+    assert result['blended_hlb'] is None
+
+
+def test_two_resolved_one_blend():
+    result = blend_entries([ing("Cetearyl Alcohol", 70), ing("sodium lauryl sulfate")])
+    assert [i['hlb'] for i in result['ingredients']] == [1.4, 40.0]
+    assert result['missing_blend'] == ["sodium lauryl sulfate"]
+    assert result['blended_hlb'] is None
+
+
+def test_two_resolved_both_blends():
+    result = blend_entries([ing("Cetearyl Alcohol", 70), ing("sodium lauryl sulfate", 30)])
+    assert isinstance(result['blended_hlb'], float)
+    assert result['missing_blend'] == []
+    assert [i['blend'] for i in result['ingredients']] == [70, 30]
+
+
+def test_unresolved_plus_resolved_still_reports_the_resolved_hlb():
+    result = blend_entries([ing("mystery ingredient", 20), ing("Cetearyl Alcohol", 80)])
+    unresolved, resolved = result['ingredients']
+    assert unresolved == {"value": "mystery ingredient", "type": "inci", "status": "not_found",
+                          "hlb": None, "molecular_weight": None, "blend": 20}
+    assert resolved['status'] == "resolved"
+    assert resolved['hlb'] == 1.4
+    assert resolved['molecular_weight'] is not None
+    assert result['missing'] == ["mystery ingredient"]
+    assert result['blended_hlb'] is None
+
+
+def test_cas_entry_is_not_found_for_now():
+    result = blend_entries([ing("64-17-5", type="cas")])
+    assert result['missing'] == ["64-17-5"]
+    assert result['blended_hlb'] is None
+    assert result['ingredients'][0]['status'] == "not_found"
+    assert result['ingredients'][0]['type'] == "cas"
+
+
+def test_mixed_inci_and_cas_where_the_cas_is_missing():
+    result = blend_entries([ing("Cetearyl Alcohol", 70), ing("7732-18-5", 30, type="cas")])
+    assert result['missing'] == ["7732-18-5"]
+    assert result['missing_blend'] == []
+    assert result['ingredients'][0]['hlb'] == 1.4
+    assert result['blended_hlb'] is None

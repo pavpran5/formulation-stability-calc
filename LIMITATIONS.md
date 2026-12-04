@@ -3,7 +3,7 @@
 Running list of simplifications, gaps, and unresolved questions.
 Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 
-**Current scope:** one endpoint, `GET /summary`. It takes an INCI label (one ingredient, or several joined with " (and) ") plus `Name: percent` ratios, and returns a structure summary for every structure, one blended HLB, and a list of anything that blocked the blend. A React page in `frontend/` calls it. The oil-compatibility score is parked in `backend/v2/`.
+**Current scope:** one endpoint, `POST /summary`. It takes a JSON list of 1 to 20 ingredients, each an INCI name or a CAS number with an optional blend weight, and returns a structure summary for every structure, a result per ingredient, one blended HLB, and lists of what blocked the blend. A React page in `frontend/` calls it. The oil-compatibility score is parked in `backend/v2/`.
 
 ## Output scope
 - OPEN: an HLB is computed for any ingredient that resolves to a structure, whether or not it is an emulsifier. Aspirin gets an "HLB Score", but the number only means something for surfactants and emulsifiers. Plan: add a short caveat or label to the output. A real check against a list of known emulsifiers would need data work.
@@ -66,8 +66,8 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   Tabled until the group table is expanded.
 
 ## Multi-component ingredients & blends (inci_lookup.py)
-- FIXED: `inci_split()` splits the label on " (and) ", then splits each
-  resolved SMILES on "." so every molecule gets its own summary. Cetearyl
+- FIXED: `summarize_ingredient()` splits each resolved SMILES on "." so
+  every molecule gets its own summary. Cetearyl
   Alcohol used to be summed as one 512.9 g/mol molecule with two hydroxyls;
   it now shows stearyl alcohol (270.5) and cetyl alcohol (242.4), one -OH each.
 - FIXED: single-atom pieces ([Na+], etc.) are dropped before summarizing.
@@ -77,8 +77,8 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   (SLS shows 265.4, not 288.4).
 - FIXED: every summary carries `source_ingredient`, so results stay tied to
   the INCI name they came from.
-- FIXED: blend ratios. The user supplies `Name: percent` pairs, treated as
-  weight percentages (they don't need to sum to 100). Inside one ingredient,
+- FIXED: blend ratios. Each ingredient carries its own `blend`, treated as a
+  relative weight (they don't need to sum to 100). Inside one ingredient,
   its molecules are collapsed to one HLB and one effective molecular weight
   (total mass / total moles). Ingredients are then blended by mole fraction.
   Mole fraction was chosen over the more commonly cited weight-fraction
@@ -90,27 +90,32 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   shares. The same CAS number (67762-27-0) appears on both 50/50 and 30/70
   products, so the collapsed HLB is an approximation. A user-supplied inner
   ratio would fix it. NOT building a curated ratio table by hand.
-- OPEN: if any ingredient is unresolved or has no ratio, `blended_hlb` is
-  `None` and `missing` lists it. This is deliberate, so a number is never
+- OPEN: if any ingredient is unresolved, `blended_hlb` is `None` and
+  `missing` lists it; with two or more ingredients, one with no blend makes it
+  `None` and `missing_blend` lists it. This is deliberate, so a number is never
   built from only part of a product. The other summaries are still returned.
   For Natrineo CR8, the phosphate ester (its main component) has no public
   structure, so no blended HLB is possible until someone supplies a verified
   structure.
 - OPEN: manual entry for unresolved ingredients is not built. It needs to
   save a SMILES with source "manual", and it must overwrite an existing
-  NOT_FOUND row (`inci_name` is the primary key, so a plain insert fails).
-- OPEN: ratio names must match label names (case-insensitive). A typo makes
-  the ingredient show in `missing`. A ratio name that matches nothing in the
-  label is silently ignored. Names containing a colon can't be parsed from
-  the ratio box.
-- OPEN: the splitter only recognizes the exact separator " (and) ". Variations
-  in spacing or capitalization would silently fail to split.
+  NOT_FOUND row (`name_key` is the primary key and saves use INSERT OR
+  IGNORE, so a plain save is silently skipped).
+- RESOLVED: ratio names no longer have to match label names. Each ingredient
+  carries its own blend, so there is nothing to match.
+- RESOLVED: there is no splitter any more. An INCI value containing "(and)"
+  (any case or spacing) is rejected with a 422 asking for one ingredient per
+  component.
+- OPEN: CAS entries are validated (format and check digit) but always resolve
+  to "not found": `cas_to_smiles` is a placeholder until the CAS lookup task.
 
 ## INCI-to-SMILES cache (inci_lookup.py / compounds.db)
-- Populated in batches from the CosIng ingredient list (~100k reference
-  numbers) by `populate_cache.py`, throttled to about 4 requests per second,
-  skipping names already cached. At last count: 27,128 names processed, 5,807
-  resolved to a structure (~21%). The rest of the file hasn't been run yet.
+- Populated in batches from the CosIng ingredient list by `populate_cache.py`,
+  throttled to about 4 requests per second, skipping names already cached.
+  Per the 2026-12-01 migration report, `compounds` has 30,294 rows (6,250
+  pubchem, 24,044 NA, so ~21% resolved). The CosIng CSV has 30,609 rows (read-
+  only diagnostic, 2026-11-25), not ~100k (the reference numbers start at
+  100000), so the cache is about 99% complete.
 - The low resolution rate is expected (a similar published effort got ~25%).
   Botanical extracts, polymers, and blends have no single structure, so
   retrying doesn't help.
@@ -126,16 +131,16 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   the user sees "not found" for an ingredient that was merely unreachable.
   There is no retry or backoff. The batch job just moves on.
 - OPEN: NOT_FOUND entries (and `lookup_misses` rows) are permanent until removed by hand. Saves use INSERT OR IGNORE, so nothing overwrites them.
-- FIXED: the blend code is tested in `tests/test_inci_lookup.py` (8 tests;
-  45 in the whole suite). Those tests swap the name-to-structure lookup for a
+- FIXED: the blend code is tested in `tests/test_inci_lookup.py` (15 tests;
+  102 in the whole suite). Those tests swap the name-to-structure lookup for a
   small fake table. The cache and PubChem code (`cache_lookup`,
   `save_to_cache`, `pubchem_lookup`, the NOT_FOUND and `lookup_misses` logic)
   is tested in `tests/test_cache.py` against a temporary database and a fake
   PubChem, so no test touches `backend/compounds.db` or the network.
-- OPEN: `inci_split` matches ratio names with `.lower()`, not `normalize_name`.
-  A name typed with a double space or a non-breaking space finds its cache row
-  but can still be reported "missing" against its ratio.
-- OPEN: the " (and) " split in `inci_split` is exact (see Splitter above).
+- RESOLVED: ratio-name matching (`.lower()` vs `normalize_name`) is gone;
+  blends are attached to each ingredient.
+- RESOLVED: the exact " (and) " split is gone; "(and)" in an INCI value is
+  rejected instead.
 - OPEN: `lookup_misses` has no size cap and is never cleaned up.
 - OPEN: `compounds_old` (the pre-migration table) should be dropped once the
   migration has been in use for a while.
