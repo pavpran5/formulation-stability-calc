@@ -2,7 +2,8 @@ import json
 
 from rdkit import Chem
 
-from backend.descriptors import lipoW, molW
+from backend.classifier import smiles_input
+from backend.descriptors import fatty_acid_masses, lipoW, molW, oxyethylene_mass
 
 davies_fxgroup = json.load(open("backend/davies_test_groups.json"))
 
@@ -16,9 +17,27 @@ def griffin_method(hydrophilic_mass, total_mass):
     return HLB
 
 
+# the hydrophilic mass Griffin's method uses, and which rule gave it (Griffin 1954):
+#   "ester"       fatty-acid esters: whole molecule minus the free fatty acids,
+#                 so 20 * Mh / M = 20 * (1 - acids / M)
+#   "ethoxylate"  fatty-alcohol ethoxylates: the oxyethylene units, so 20 * Mh / M = E / 5
+#   "tail"        everything else: whole molecule minus the CH2/CH3 tail (as before)
+# The ester rule wins when both match (polysorbates). Both apply to neutral molecules only.
+def griffin_hydrophilic_mass(smiles_str):
+    total_mass = molW(smiles_str)
+    if smiles_input(smiles_str) == "griffin":
+        acids = fatty_acid_masses(smiles_str)
+        if len(acids) > 0:
+            return total_mass - sum(acids), "ester"
+        units = oxyethylene_mass(smiles_str)
+        if units > 0:
+            return units, "ethoxylate"
+    return total_mass - lipoW(smiles_str), "tail"
+
+
 def griffin_hlb(smiles_str):
     total_mass = molW(smiles_str)
-    hydrophilic_mass = total_mass - lipoW(smiles_str)
+    hydrophilic_mass, _ = griffin_hydrophilic_mass(smiles_str)
     return griffin_method(hydrophilic_mass, total_mass)
 
 

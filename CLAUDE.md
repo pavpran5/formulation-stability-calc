@@ -19,7 +19,7 @@ Computes HLB (hydrophilic-lipophilic balance) for cosmetic emulsifiers from thei
 
 ## Commands
 Run everything from the project root, with `source venv/bin/activate` first.
-- Tests: `python3 -m pytest` (currently 120 pass)
+- Tests: `python3 -m pytest` (currently 137 pass)
 - Backend: `uvicorn backend.main:app --reload`
 - Frontend: `cd frontend && npm run dev`, then open http://localhost:5173. Use `localhost`, not `127.0.0.1`, because CORS allows only that origin.
 - Fill the cache: `python3 -m backend.populate_cache` (long-running, reads `backend/local_cache.csv`)

@@ -2,7 +2,10 @@ from rdkit import Chem
 
 from backend.classifier import smiles_input
 from backend.descriptors import molW, pt
-from backend.hlb import davies_fxgroup, davies_hlb, griffin_hlb
+from backend.hlb import davies_fxgroup, davies_hlb, griffin_hlb, griffin_hydrophilic_mass
+
+# an ether oxygen that is not part of an ester
+TRUE_ETHER = Chem.MolFromSmarts("[OX2;!$([OX2][CX3]=[OX1])]([#6])[#6]")
 
 
 def structure_summary(smiles_str):
@@ -27,6 +30,19 @@ def structure_summary(smiles_str):
                     atom_mass = atom.GetMass()
                     h_mass = atom.GetTotalNumHs() * pt.GetAtomicWeight(1)
                     group_weight += atom_mass + h_mass
+
+    # fatty-acid esters and ethoxylates: show the hydrophilic part Griffin's rule used,
+    # so the group weight matches the HLB (% Polar Mass / 5 = HLB for these molecules)
+    hydrophilic_mass, rule = griffin_hydrophilic_mass(smiles_str)
+    if rule == "ester":
+        # the ester oxygen is not an ether; keep "ether" only if a real one is present
+        if not mol.HasSubstructMatch(TRUE_ETHER):
+            present_groups = [g for g in present_groups if g["name"] != "ether"]
+        present_groups.append({"name": "fatty_acid_ester", "display_name": "R-COO-R'"})
+        group_weight = hydrophilic_mass
+    elif rule == "ethoxylate":
+        present_groups = [{"name": "oxyethylene", "display_name": "-(OCH2CH2)n-"}]
+        group_weight = hydrophilic_mass
 
     polar_mass = (group_weight / weight) * 100
 

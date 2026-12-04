@@ -23,6 +23,9 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   string can never capture this — see "pH / pKa awareness" below.
 
 ## Griffin (hlb.py / descriptors.py)
+- PARTLY RESOLVED: neutral fatty-alcohol ethoxylates (R of 8+ carbons) now use
+  Griffin's E/5 rule instead of `lipoW()`, so the undercount below no longer
+  affects them. It still applies to every other molecule.
 - OPEN: `lipoW()` uses `[CH2,CH3;!$([CH2,CH3][OX2;$([OX2]([#6])[#6])])]`, which
   excludes carbons bonded to a true ether oxygen (an oxygen bonded to two
   carbons) from the lipophilic tail mass. That correctly excludes PEG backbone
@@ -57,6 +60,19 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 - FIXED: the free hydroxyl pattern double-matched the -OH already caught by
   the carboxylic acid pattern (lauric acid gave 5.78 instead of 3.875).
   Pattern is now `[OX2H;!$([OX2H][CX3]=[OX1])]`.
+- PARTLY RESOLVED: neutral polyol and PEG esters of fatty acids (acid of 8+
+  carbons) now use Griffin's ester rule, HLB = 20 * (1 - fatty acid MW / MW),
+  and their ester oxygen is no longer listed as "ether". The alcohol side
+  (everything reached from the ester oxygen without crossing any ester
+  carbonyl) must be only C/H/O, have no hydrocarbon run of 8+ carbons, and
+  carry a free -OH or an O-CH2-CH2-O unit. Wax esters, oils (triglycerides),
+  ceramides and amino-acid esters keep the old method. Known gaps: phenolic
+  alcohol sides (quercetin, gallates) qualify, and hydroxy-acid or diacid
+  ester chains count as hydrophilic. Still open for the Davies path and for
+  other esters (aspirin below is unchanged).
+- OPEN: the ethoxylate rule counts only the oxyethylene units and ignores any
+  other polar group in the same molecule. These rules live in `griffin_hlb`,
+  so the parked v2 scores change for these surfactants too.
 - OPEN, confirmed: the ether pattern also matches ester oxygens. Aspirin (an
   ester plus a carboxylic acid) lists "ether" and no ester, and the ester
   oxygen is scored with the ether value. Candidate fix: exclude carbonyl-
