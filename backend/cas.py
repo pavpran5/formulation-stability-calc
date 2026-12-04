@@ -26,8 +26,3 @@ def cas_problem(text):
 
 def is_valid_cas(text):
     return cas_problem(text) is None
-
-
-def cas_to_smiles(cas):
-    """Placeholder until the CAS lookup task: always returns None, so CAS entries come back "not found"."""
-    return None

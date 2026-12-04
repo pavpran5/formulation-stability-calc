@@ -9,11 +9,14 @@ SMILES = {
     "cetearyl alcohol": "CCCCCCCCCCCCCCCCCCO.CCCCCCCCCCCCCCCCO",
     "sodium lauryl sulfate": "CCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
 }
+# fake CAS lookup: glycerin's CAS resolves, every other CAS is unknown
+CAS_SMILES = {"56-81-5": "OCC(O)CO"}
 
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     monkeypatch.setattr(inci_lookup, "inci_to_smiles", lambda name: SMILES.get(name.lower()))
+    monkeypatch.setattr(inci_lookup, "cas_to_smiles", lambda cas: CAS_SMILES.get(cas))
 
 
 # a validated ingredient, as the endpoint would pass it
@@ -126,7 +129,7 @@ def test_unresolved_plus_resolved_still_reports_the_resolved_hlb():
     assert result['blended_hlb'] is None
 
 
-def test_cas_entry_is_not_found_for_now():
+def test_unknown_cas_entry_is_not_found():
     result = blend_entries([ing("64-17-5", type="cas")])
     assert result['missing'] == ["64-17-5"]
     assert result['blended_hlb'] is None
@@ -140,3 +143,11 @@ def test_mixed_inci_and_cas_where_the_cas_is_missing():
     assert result['missing_blend'] == []
     assert result['ingredients'][0]['hlb'] == 1.4
     assert result['blended_hlb'] is None
+
+
+def test_cas_entry_resolves_through_the_cas_lookup():
+    result = blend_entries([ing("56-81-5", type="cas")])
+    assert result['missing'] == []
+    assert result['ingredients'][0]['status'] == "resolved"
+    assert result['components'][0]['source_ingredient'] == "56-81-5"
+    assert result['blended_hlb'] == result['ingredients'][0]['hlb']

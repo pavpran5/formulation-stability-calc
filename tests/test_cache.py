@@ -3,23 +3,7 @@ import sqlite3
 import pytest
 
 from backend import inci_lookup
-
-# the same tables as backend/setup_db.py (setup_db.py itself is never imported: it opens the real database)
-SCHEMA = """
-CREATE TABLE compounds (
-    name_key TEXT PRIMARY KEY,
-    inci_name TEXT NOT NULL,
-    smiles TEXT NOT NULL,
-    source TEXT NOT NULL,
-    date_added TEXT
-);
-CREATE TABLE lookup_misses (
-    name_key TEXT PRIMARY KEY,
-    typed_text TEXT NOT NULL,
-    first_seen TEXT,
-    count INTEGER NOT NULL DEFAULT 1
-);
-"""
+from backend.setup_db import create_tables
 
 
 class FakeCompound:
@@ -43,9 +27,7 @@ class FakePubChem:
 @pytest.fixture(autouse=True)
 def db(tmp_path, monkeypatch):
     path = tmp_path / "test.db"
-    conn = sqlite3.connect(path)
-    conn.executescript(SCHEMA)
-    conn.close()
+    create_tables(str(path))
     monkeypatch.setattr(inci_lookup, "DB_PATH", str(path))
     return path
 
@@ -67,7 +49,10 @@ def rows(db, table):
 
 def add_compound(db, name_key, inci_name, smiles, source):
     conn = sqlite3.connect(db)
-    conn.execute("INSERT INTO compounds VALUES (?, ?, ?, ?, '2026-01-01')", (name_key, inci_name, smiles, source))
+    conn.execute(
+        "INSERT INTO compounds (name_key, inci_name, smiles, source, date_added) VALUES (?, ?, ?, ?, '2026-01-01')",
+        (name_key, inci_name, smiles, source),
+    )
     conn.commit()
     conn.close()
 
@@ -81,7 +66,9 @@ def test_lookup_ignores_case_and_whitespace(db):
 
 def test_pubchem_hit_is_saved_once(db, pubchem):
     assert inci_lookup.inci_to_smiles("Ethanol") == "CCO"
-    assert rows(db, "compounds") == [("ethanol", "Ethanol", "CCO", "pubchem", rows(db, "compounds")[0][4])]
+    # the INCI path leaves cas, cid and inchikey empty
+    saved = rows(db, "compounds")
+    assert saved == [("ethanol", "Ethanol", "CCO", "pubchem", saved[0][4], None, None, None)]
 
     # same name in another casing: served from the cache, PubChem not asked again
     assert inci_lookup.inci_to_smiles("ETHANOL ") == "CCO"

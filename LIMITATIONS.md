@@ -106,8 +106,10 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 - RESOLVED: there is no splitter any more. An INCI value containing "(and)"
   (any case or spacing) is rejected with a 422 asking for one ingredient per
   component.
-- OPEN: CAS entries are validated (format and check digit) but always resolve
-  to "not found": `cas_to_smiles` is a placeholder until the CAS lookup task.
+- RESOLVED: CAS entries now resolve. `cas_to_smiles` checks the `cas` column
+  (non-NA rows that agree on one SMILES), then `lookup_misses`, then PubChem,
+  accepting a PubChem answer only if the CAS is in its synonym list. Needs
+  `migrate_cas.py --apply` first; on an unmigrated database CAS lookups fail.
 
 ## INCI-to-SMILES cache (inci_lookup.py / compounds.db)
 - Populated in batches from the CosIng ingredient list by `populate_cache.py`,
@@ -131,8 +133,8 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
   the user sees "not found" for an ingredient that was merely unreachable.
   There is no retry or backoff. The batch job just moves on.
 - OPEN: NOT_FOUND entries (and `lookup_misses` rows) are permanent until removed by hand. Saves use INSERT OR IGNORE, so nothing overwrites them.
-- FIXED: the blend code is tested in `tests/test_inci_lookup.py` (15 tests;
-  102 in the whole suite). Those tests swap the name-to-structure lookup for a
+- FIXED: the blend code is tested in `tests/test_inci_lookup.py` (16 tests;
+  120 in the whole suite). Those tests swap the name-to-structure lookup for a
   small fake table. The cache and PubChem code (`cache_lookup`,
   `save_to_cache`, `pubchem_lookup`, the NOT_FOUND and `lookup_misses` logic)
   is tested in `tests/test_cache.py` against a temporary database and a fake
@@ -144,6 +146,19 @@ Not urgent — documented here so they aren't forgotten, and revisited post-MVP.
 - OPEN: `lookup_misses` has no size cap and is never cleaned up.
 - OPEN: `compounds_old` (the pre-migration table) should be dropped once the
   migration has been in use for a while.
+- OPEN: `cid` and `inchikey` are NULL on every row that existed before
+  `migrate_cas.py`; only rows added by a CAS lookup (source `pubchem_cas`)
+  have them. Backfilling them needs PubChem calls and is out of scope.
+- OPEN: an INCI name and the CAS number of the same substance still create two
+  rows (for example `ethanol` and `cas:64-17-5`). Deduplicating by `inchikey`
+  is future work.
+- OPEN: CAS values come from two places. A row with `cas` set and a source
+  other than `pubchem_cas` got its CAS from the CosIng CSV (via
+  `migrate_cas.py`); a `pubchem_cas` row got it from PubChem. So the origin can
+  be derived from the existing columns. CAS registry data may carry licensing
+  limits if shown in a UI, so keep the `source` tag on every row.
+- OPEN: a CAS lookup makes two PubChem requests (search, then synonyms) and the
+  request path has no throttle; only `populate_cache.py` sleeps between calls.
 
 ## Code structure
 - The classify-then-pick-Griffin-or-Davies routing now lives in

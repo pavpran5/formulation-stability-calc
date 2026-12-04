@@ -18,6 +18,7 @@ SMILES = {
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     monkeypatch.setattr(inci_lookup, "inci_to_smiles", lambda name: SMILES.get(name.lower()))
+    monkeypatch.setattr(inci_lookup, "cas_to_smiles", lambda cas: None)
 
 
 # Send one request straight to the FastAPI app, with no server and no httpx.

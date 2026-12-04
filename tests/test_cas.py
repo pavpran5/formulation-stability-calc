@@ -1,6 +1,6 @@
 import pytest
 
-from backend.cas import cas_problem, cas_to_smiles, is_valid_cas, normalize_cas
+from backend.cas import cas_problem, is_valid_cas, normalize_cas
 
 
 # worked by hand (weights 1, 2, 3, ... from the right, over the digits before the check digit):
@@ -40,7 +40,3 @@ def test_bad_format(cas):
 def test_surrounding_whitespace_is_stripped():
     assert normalize_cas("  64-17-5\t") == "64-17-5"
     assert is_valid_cas("  64-17-5\n")
-
-
-def test_cas_to_smiles_is_a_placeholder():
-    assert cas_to_smiles("64-17-5") is None

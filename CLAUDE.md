@@ -6,19 +6,20 @@ Computes HLB (hydrophilic-lipophilic balance) for cosmetic emulsifiers from thei
 - `backend/` is the MVP:
   - `main.py`: the only endpoint, `POST /summary` (JSON list of ingredients; `GET` is gone)
   - `schemas.py`: Pydantic request models; every input rule lives here and fails as a 422
-  - `cas.py`: CAS format and check-digit validation; `cas_to_smiles` is a placeholder that returns None
-  - `inci_lookup.py`: INCI name to SMILES (SQLite cache first, then PubChem), `blend_entries`, `blend_ratio`
+  - `cas.py`: CAS format and check-digit validation only (no database, no network)
+  - `inci_lookup.py`: INCI name to SMILES and `cas_to_smiles` (SQLite cache first, then PubChem), `blend_entries`, `blend_ratio`
   - `structure_summary.py`, `hlb.py` (Griffin and Davies), `classifier.py`, `descriptors.py`
   - `davies_test_groups.json`: the functional-group table
   - `names.py`: `normalize_name` (the cache key) and `clean_name` (display name)
   - `populate_cache.py`, `setup_db.py`, `migrate_name_key.py` (one-time migration, already applied)
+  - `migrate_cas.py`: adds `cas`, `cid`, `inchikey` and fills `cas` from the CosIng CSV. `python3 -m backend.migrate_cas` is a dry run; `--apply` backs up first. CAS lookups need it applied.
 - `backend/v2/` is a parked oil-compatibility score. Do not edit it.
 - `frontend/` is Vite + React. `src/App.jsx` is the calculator page. `src/MoleculeScene.jsx` is a parked 3D scene. Do not edit it.
 - `tests/` holds the pytest suite. `LIMITATIONS.md` lists known gaps. Do not fix them unless asked.
 
 ## Commands
 Run everything from the project root, with `source venv/bin/activate` first.
-- Tests: `python3 -m pytest` (currently 102 pass)
+- Tests: `python3 -m pytest` (currently 120 pass)
 - Backend: `uvicorn backend.main:app --reload`
 - Frontend: `cd frontend && npm run dev`, then open http://localhost:5173. Use `localhost`, not `127.0.0.1`, because CORS allows only that origin.
 - Fill the cache: `python3 -m backend.populate_cache` (long-running, reads `backend/local_cache.csv`)
@@ -30,7 +31,7 @@ Run everything from the project root, with `source venv/bin/activate` first.
 - Several molecules inside one ingredient get an equal split. Ingredients are then blended by mole fraction.
 - Summary keys have trailing colons, for example `"Molecular Weight:"` and `"HLB Score:"`.
 - The lipophilic-tail SMARTS pattern lives in two places: `lipoW` in `descriptors.py` and `ch2_ch3_tail` in `davies_test_groups.json`. Change both together.
-- Cache tables: `compounds(name_key, inci_name, smiles, source, date_added)`, where `name_key = normalize_name(name)` is the primary key, so case and spacing do not matter. `lookup_misses(name_key, typed_text, first_seen, count)` holds typed names PubChem did not know. `compounds_old` is the pre-migration table, kept for now.
+- Cache tables: `compounds(name_key, inci_name, smiles, source, date_added, cas, cid, inchikey)`, where `name_key = normalize_name(name)` is the primary key, so case and spacing do not matter. `cas`, `cid` and `inchikey` are internal lookup keys (nullable). A row found by CAS has `name_key = "cas:" + CAS` and source `pubchem_cas`; a CAS miss is stored in `lookup_misses` under the same `cas:` key. `lookup_misses(name_key, typed_text, first_seen, count)` holds typed names PubChem did not know. `compounds_old` is the pre-migration table, kept for now.
 
 ## Rules
 - Make the smallest change that does the task. No unrelated refactors, renames or reformatting. Ask first if a task touches more than 3 files or needs a new dependency.

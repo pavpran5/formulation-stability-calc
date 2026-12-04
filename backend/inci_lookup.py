@@ -4,7 +4,7 @@ from datetime import date
 import pubchempy as pcp
 from rdkit import Chem
 
-from backend.cas import cas_to_smiles
+from backend.cas import normalize_cas
 from backend.names import clean_name, normalize_name
 from backend.structure_summary import structure_summary
 
@@ -37,13 +37,16 @@ def save_to_cache(inci_name, smiles, source):
 
 
 # remember a typed name that PubChem did not know (count goes up on repeats)
-def record_miss(inci_name):
+# name_key: given for CAS misses ("cas:..."); otherwise the normalized name
+def record_miss(inci_name, name_key=None):
+    if name_key is None:
+        name_key = normalize_name(inci_name)
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
         "INSERT INTO lookup_misses (name_key, typed_text, first_seen) VALUES (?, ?, ?) "
         "ON CONFLICT(name_key) DO UPDATE SET count = count + 1",
-        (normalize_name(inci_name), inci_name, str(date.today())),
+        (name_key, inci_name, str(date.today())),
     )
     conn.commit()
 
@@ -89,6 +92,59 @@ def inci_to_smiles(inci_name):
             return None
         return pubchem_lookup(inci_name)
     return smiles
+
+
+# the name_key for a CAS number; the "cas:" prefix keeps it apart from INCI names
+def cas_key(cas):
+    return "cas:" + normalize_cas(cas)
+
+
+# ask PubChem for a CAS number. Accept the answer only if it has a SMILES AND
+# PubChem lists this exact CAS among the compound's synonyms (a name match alone
+# is not enough). A hit is saved with source 'pubchem_cas'; a miss goes to
+# lookup_misses. A network error is neither: nothing is saved, None is returned.
+def pubchem_cas_lookup(cas):
+    cas = normalize_cas(cas)
+    try:
+        found = pcp.get_compounds(cas, 'name')
+        compound = found[0] if len(found) > 0 else None
+        smiles = (compound.smiles or "").strip() if compound is not None else ""
+        # synonyms is a second PubChem request, so only ask when there is a SMILES
+        synonyms = (compound.synonyms or []) if smiles else []
+    except Exception:
+        return None
+
+    if smiles == "" or cas not in synonyms:
+        record_miss(cas, name_key=cas_key(cas))
+        return None
+
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT OR IGNORE INTO compounds (name_key, inci_name, smiles, source, date_added, cas, cid, inchikey) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (cas_key(cas), cas, smiles, "pubchem_cas", str(date.today()), cas, compound.cid, compound.inchikey),
+    )
+    conn.commit()
+    return smiles
+
+
+# CAS number -> SMILES: cache (by the cas column) first, then known misses, then PubChem
+def cas_to_smiles(cas):
+    cas = normalize_cas(cas)
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    # NA rows hold NOT_FOUND, not a structure, so they never count as a hit
+    cursor.execute("SELECT DISTINCT smiles FROM compounds WHERE cas = ? AND source != 'NA'", (cas,))
+    found = [row[0] for row in cursor.fetchall()]
+    if len(found) == 1:
+        return found[0]
+    if len(found) > 1:
+        # rows disagree about this CAS: never pick one, and do not ask PubChem
+        return None
+    if known_miss(cas_key(cas)):
+        return None
+    return pubchem_cas_lookup(cas)
 
 
 # mole-fraction-weighted HLB for a blend; each component has hlb, molecular weight, ratio
