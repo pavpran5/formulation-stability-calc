@@ -14,7 +14,7 @@ Computes HLB (hydrophilic-lipophilic balance) for cosmetic emulsifiers from thei
   - `populate_cache.py`, `setup_db.py`, `migrate_name_key.py` (one-time migration, already applied)
   - `migrate_cas.py`: adds `cas`, `cid`, `inchikey` and fills `cas` from the CosIng CSV. `python3 -m backend.migrate_cas` is a dry run; `--apply` backs up first. CAS lookups need it applied.
 - `backend/v2/` is a parked oil-compatibility score. Do not edit it.
-- `frontend/` is Vite + React. `src/App.jsx` is the calculator page. `src/MoleculeScene.jsx` is a parked 3D scene. Do not edit it.
+- `frontend/` is Vite + React. `src/App.jsx` is the calculator page; it calls `POST /summary` with a JSON list of ingredients. `src/MoleculeScene.jsx` is a parked 3D scene. Do not edit it.
 - `tests/` holds the pytest suite. `LIMITATIONS.md` lists known gaps. Do not fix them unless asked.
 
 ## Commands

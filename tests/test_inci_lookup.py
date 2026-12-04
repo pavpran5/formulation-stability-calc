@@ -57,6 +57,15 @@ def test_single_ingredient_with_two_molecules():
     assert result['missing'] == []
 
 
+# stearyl alcohol CH3(CH2)17OH = C18H38O (H: 3 + 34 + 1); cetyl alcohol CH3(CH2)15OH = C16H34O (H: 3 + 30 + 1)
+def test_each_molecule_carries_its_formula():
+    result = blend_entries([ing("Cetearyl Alcohol")])
+    assert [c['Formula:'] for c in result['components']] == ["C18H38O", "C16H34O"]
+    # the counterion is dropped, so only the organic ion's formula is shown
+    sls = blend_entries([ing("sodium lauryl sulfate")])
+    assert [c['Formula:'] for c in sls['components']] == ["C12H25O4S-"]
+
+
 def test_counterion_is_dropped():
     result = blend_entries([ing("sodium lauryl sulfate")])
     assert len(result['components']) == 1

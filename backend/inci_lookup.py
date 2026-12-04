@@ -3,6 +3,7 @@ from datetime import date
 
 import pubchempy as pcp
 from rdkit import Chem
+from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
 from backend.cas import normalize_cas
 from backend.names import clean_name, normalize_name
@@ -194,6 +195,7 @@ def summarize_ingredient(entry):
     for fragment in molecules:
         summary = structure_summary(fragment)
         summary["source_ingredient"] = entry.value
+        summary["Formula:"] = CalcMolFormula(Chem.MolFromSmiles(fragment))
         summaries.append(summary)
         components.append({
             "hlb": summary["HLB Score:"],
